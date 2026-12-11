@@ -813,140 +813,160 @@ for app, C in (("dft", DFT), ("math", MATH)):
 
 
 # ================================================================================================ SciVelyx Notebook
-# No screenshots yet: the program's source is only in Drive (the page gets its pictures and manual with them).
-sys.path.insert(0, str(Path(__file__).parent))
-import importlib.util
-_spec = importlib.util.spec_from_file_location("old", Path(__file__).parent / "notebook_text.py")
-NB_OLD = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(NB_OLD)
-
-
 def nb_sections(lang):
     E = lang == "en"
-    c = NB_OLD.APPS["notebook"][lang]
-    eyebrow, h2, lead = c["cards_head"]
-    cards = [(t, f"<strong>{sub}.</strong> {body}") for t, sub, body in c["cards"]]
-    out = [cards_section("features", eyebrow, h2, lead, cards, [])]
-    lis = "\n".join(f"            <li><strong>{h}</strong> {t}</li>" for h, t in c["mio_items"])
-    out.append(f'''      <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">{"Mio, the AI assistant" if E else "Mio, a assistente de IA"}</p>
-            <h2 id="mio-title">{c["mio_title"]}</h2>
-            <p class="lead">
-              {c["mio_lead"]}
-            </p>
-          </div>
-          <ul class="feature-list">
-{lis}
-          </ul>
-        </div>
-      </section>
-''')
-    out.append(f'''      <section id="suite" class="section" aria-labelledby="suite-title">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">SciVelyx Suite</p>
-            <h2 id="suite-title">{c["suite_title"]}</h2>
-            <p class="lead">
-              {c["suite_p"]}
-            </p>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="{{{{ROOT}}}}graphs/">SciVelyx Graphs</a>
-            <a class="btn btn-ghost" href="{{{{ROOT}}}}math/">SciVelyx Math</a>
-          </div>
-        </div>
-      </section>
-''')
+    A = "notebook"
+    out = []
+    out.append(cards_section(
+        "sources", "Sources" if E else "Fontes",
+        "Everything a project collects, in one notebook." if E else "Tudo o que um projeto reúne, em um caderno.",
+        ("Papers and scans, documents and slides, tables, web pages, recordings and videos. Sources are read once and "
+         "never changed; every passage keeps its page, cell or minute." if E else
+         "Artigos e digitalizações, documentos e slides, tabelas, páginas da web, gravações e vídeos. As fontes são "
+         "lidas uma vez e nunca alteradas; cada passagem guarda a sua página, célula ou minuto."),
+        [("Documents" if E else "Documentos",
+          "PDF (scanned too, by OCR), Word, OpenDocument, EPUB, HTML, Markdown, LaTeX, slides and spreadsheets." if E else
+          "PDF (inclusive digitalizado, por OCR), Word, OpenDocument, EPUB, HTML, Markdown, LaTeX, slides e planilhas."),
+         ("Search" if E else "Busca",
+          "By words in English, Portuguese and Spanish, and by meaning with a local model, across languages." if E else
+          "Por palavras em inglês, português e espanhol, e por significado com um modelo local, entre línguas."),
+         ("Safe in a synced folder" if E else "Seguro numa pasta sincronizada",
+          "A notebook is a folder of plain files; conflict copies and half-synced files are found." if E else
+          "Um caderno é uma pasta de arquivos simples; cópias de conflito e arquivos meio sincronizados são achados.")],
+        [shot(A, "viewer", "The source text with the cited passage highlighted." if E else
+              "O texto da fonte com a passagem citada em destaque.",
+              "A notebook window with the source list, a source's text with a highlighted passage, and notes." if E else
+              "Uma janela de caderno com a lista de fontes, o texto de uma fonte com uma passagem em destaque e as notas.",
+              "sources", "The source viewer." if E else "O visualizador de fontes.", lang),
+         shot(A, "search", "Search results with their citations and highlighted words." if E else
+              "Resultados de busca com as citações e as palavras em destaque.",
+              "Search results, each with its source and the matching words highlighted." if E else
+              "Resultados de busca, cada um com a sua fonte e as palavras encontradas em destaque.",
+              "sources", "Cited search." if E else "Busca citada.", lang)]))
+    out.append(dark_section(
+        "mio", "Mio, the AI assistant" if E else "Mio, a assistente de IA",
+        "Answers that cite the passage they came from." if E else "Respostas que citam a passagem de onde vieram.",
+        ("Ask about one source, a few, or every notebook of a folder. Mio's language model runs on your computer; "
+         "nothing in the notebook goes to a cloud service." if E else
+         "Pergunte sobre uma fonte, algumas, ou todos os cadernos de uma pasta. O modelo de linguagem da Mio roda no "
+         "seu computador; nada do caderno vai para um serviço na nuvem."),
+        [("Cited." if E else "Citada.", "Every answer shows its passages, and each citation opens one." if E else
+          "Cada resposta mostra as suas passagens, e cada citação abre uma."),
+         ("Checked." if E else "Conferida.", "Numbers not in the passages and sentences without a citation are flagged."
+          if E else "Números que não estão nas passagens e frases sem citação são marcados."),
+         ("Honest." if E else "Honesta.", "If the sources do not hold the answer, Mio says so." if E else
+          "Se as fontes não têm a resposta, a Mio diz isso."),
+         ("Across languages." if E else "Entre línguas.", "A question in Portuguese finds an English paper." if E else
+          "Uma pergunta em português acha um artigo em inglês.")],
+        ("How Mio works" if E else "Como a Mio funciona", "docs/mio/"), A, "mio",
+        "Mio answers a question in Portuguese from an English source, with citations." if E else
+        "A Mio responde a uma pergunta em português a partir de uma fonte em inglês, com citações.",
+        "The Mio panel with a cited answer beside the sources and notes." if E else
+        "O painel da Mio com uma resposta citada ao lado das fontes e das notas.",
+        "The Mio panel." if E else "O painel da Mio.", lang))
+    out.append(feature_split(
+        "studio", "Studio", "Study guides, slides and quizzes from your sources." if E else
+        "Guias de estudo, slides e questionários a partir das suas fontes.",
+        ("The Studio turns the ticked sources into outputs with every statement cited, and keeps them in the notebook "
+         "to edit, study and export." if E else
+         "O Studio transforma as fontes marcadas em saídas com cada afirmação citada, e as guarda no caderno para "
+         "editar, estudar e exportar."),
+        [("Outputs:" if E else "Saídas:",
+          "study guide, briefing, report, key topics, FAQ, timeline, flashcards, quiz, slide deck, mind map." if E else
+          "guia de estudo, briefing, relatório, tópicos, perguntas frequentes, linha do tempo, flashcards, "
+          "questionário, slides, mapa mental."),
+         ("Files:" if E else "Arquivos:", "PDF, Word, PowerPoint, Excel, Markdown, CSV, JSON." if E else
+          "PDF, Word, PowerPoint, Excel, Markdown, CSV, JSON."),
+         ("Transformations:" if E else "Transformações:",
+          "summaries, key points, methods and paper analyses of one source, kept as insights." if E else
+          "resumos, pontos principais, métodos e análises de artigo de uma fonte, guardados como insights."),
+         ("Analyses with code:" if E else "Análises com código:",
+          "Mio writes a Python script over your tables; it runs only after your yes, and its results go to SciVelyx "
+          "Graphs." if E else
+          "a Mio escreve um script Python sobre as suas tabelas; ele só roda depois do seu sim, e os resultados vão "
+          "para o SciVelyx Graphs.")],
+        ("The Studio, step by step" if E else "O Studio, passo a passo", "docs/studio/"),
+        shot(A, "studio", "The Studio dock with its outputs and a set of flashcards." if E else
+             "O painel Studio com as saídas e um conjunto de flashcards.",
+             "The Studio dock listing outputs, with flashcards shown below." if E else
+             "O painel Studio com a lista de saídas e flashcards abaixo.", "studio",
+             "The Studio." if E else "O Studio.", lang), reverse=True))
+    out.append(feature_split(
+        "audio", "Audio and video" if E else "Áudio e vídeo",
+        "Listen to your sources." if E else "Ouça as suas fontes.",
+        ("Lectures, talks and podcasts are transcribed on your computer and cited by the minute. From the sources, the "
+         "Studio writes a conversation of one to four voices and a local voice reads it." if E else
+         "Aulas, palestras e podcasts são transcritos no seu computador e citados pelo minuto. A partir das fontes, o "
+         "Studio escreve uma conversa de uma a quatro vozes e uma voz local a lê."),
+        [("Transcription:" if E else "Transcrição:", "Whisper through whisper.cpp or faster-whisper; subtitles and "
+          "YouTube captions read directly." if E else "Whisper pelo whisper.cpp ou faster-whisper; legendas e "
+          "legendas do YouTube lidas diretamente."),
+         ("Audio overviews:" if E else "Resumos em áudio:", "deep dive, brief, critique, debate or lecture, with "
+          "citations; play, jump to a line, ask Mio about the moment, export MP3." if E else
+          "aprofundamento, resumo, crítica, debate ou aula, com citações; tocar, pular para uma fala, perguntar à Mio "
+          "sobre o momento, exportar MP3."),
+         ("Video overviews:" if E else "Resumos em vídeo:", "a slide deck narrated as an MP4." if E else
+          "uma apresentação narrada em MP4.")],
+        ("Audio and video" if E else "Áudio e vídeo", "docs/media/"),
+        shot(A, "audio-overview", "An audio overview in the Studio with its player and script." if E else
+             "Um resumo em áudio no Studio com o player e o roteiro.",
+             "The Studio with an audio overview, its player and the first lines of its script." if E else
+             "O Studio com um resumo em áudio, o player e as primeiras falas do roteiro.", "audio",
+             "An audio overview." if E else "Um resumo em áudio.", lang)))
+    out.append(feature_split(
+        "library", "Library and the suite" if E else "Biblioteca e a suíte",
+        "Every notebook, and the rest of the suite." if E else "Todos os cadernos, e o resto da suíte.",
+        ("The library shows the notebooks of a folder; search them all or ask Mio across them. New sources come from "
+         "the web when you ask, references go to Zotero, tables to SciVelyx Graphs." if E else
+         "A biblioteca mostra os cadernos de uma pasta; pesquise todos ou pergunte à Mio sobre eles. Novas fontes vêm "
+         "da web quando você pede, as referências vão para o Zotero, as tabelas para o SciVelyx Graphs."),
+        [("Web:" if E else "Web:", "OpenAlex, arXiv, Crossref, Wikipedia or your SearXNG, each request after your yes."
+          if E else "OpenAlex, arXiv, Crossref, Wikipédia ou o seu SearXNG, cada pedido depois do seu sim."),
+         ("References:" if E else "Referências:", "BibTeX, RIS and the Zotero on your computer." if E else
+          "BibTeX, RIS e o Zotero do seu computador."),
+         ("Suite:" if E else "Suíte:", "SciVelyx Graphs projects and SciVelyx Math notebooks are sources too." if E
+          else "Projetos do SciVelyx Graphs e cadernos do SciVelyx Math também são fontes.")],
+        ("Library, web and the suite" if E else "Biblioteca, web e a suíte", "docs/library/"),
+        shot(A, "library", "The notebook library: notebooks of a folder, recent items and a search across every "
+             "notebook." if E else "A biblioteca de cadernos: os cadernos de uma pasta, os itens recentes e uma busca "
+             "em todos os cadernos.", "The library dialog with two notebooks and search results from both." if E else
+             "O diálogo da biblioteca com dois cadernos e resultados de busca dos dois.", "library",
+             "The library." if E else "A biblioteca.", lang), reverse=True))
     return out
 
 
-def nb_page(lang):
-    E = lang == "en"
-    c = NB_OLD.APPS["notebook"][lang]
-    C = {"name": "Notebook", "key": "NOTEBOOK", "sections": nb_sections,
-         "files": [["…-windows-x64-setup.exe", "…-windows-x64-portable.zip"],
-                   ["…-macos-arm64.dmg (Apple silicon)", "…-macos-x86_64.dmg (Intel)"],
-                   ["…-linux-x86_64.AppImage", "…-linux-x86_64.tar.gz"]]}
-    C[lang] = {"lead": c["lead"], "chips": c["chips"], "ld": c["ld_desc"], "features": c["features"],
-               "download_notes": [("Models are not inside." if E else "Os modelos não vêm dentro.",
-                                   "The language, speech and voice models are downloaded once, from the program." if E
-                                   else "Os modelos de linguagem, de fala e de voz são baixados uma vez, pelo programa.")],
-               "faq": c["faq"],
-               "final": (("Try it with your own sources", "Open your next project in SciVelyx Notebook.",
-                          "Research with your own sources for Windows, macOS and Linux.") if E else
-                         ("Experimente com as suas próprias fontes", "Abra o seu próximo projeto no SciVelyx Notebook.",
-                          "Pesquisa com as suas próprias fontes para Windows, macOS e Linux."))}
-    html_ = page("notebook", lang, {**C, "hero": ("",)}) if False else None
-    return C
-
-
-def nb_render(lang):
-    E = lang == "en"
-    C = nb_page(lang)
-    c = C[lang]
-    body = "".join(nb_sections(lang))
-    card_txt = (f"Version {{{{NOTEBOOK_VERSION}}}} is finished. Installers for Windows, macOS and Linux are next; "
-                f"pictures of the program and the user manual come with them." if E else
-                f"A versão {{{{NOTEBOOK_VERSION}}}} está concluída. Os instaladores para Windows, macOS e Linux vêm a "
-                f"seguir; as imagens do programa e o manual do usuário chegam junto com eles.")
-    ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "SoftwareApplication", "@id": "{{SITE_URL}}notebook/#app", "name": "SciVelyx Notebook",
-         "applicationCategory": "ScientificApplication", "operatingSystem": "Windows 10, Windows 11, macOS 11+, Linux",
-         "description": c["ld"], "softwareVersion": "{{NOTEBOOK_VERSION}}", "url": "{{SITE_URL}}notebook/",
-         "featureList": c["features"]}]}
-    ldtxt = json.dumps(ld, ensure_ascii=False, indent=2).replace("\n", "\n      ")
-    chips = "\n".join(f'              <span class="chip"><strong>{n}</strong> {t}</span>' for n, t in c["chips"])
-    return f'''<!doctype html>
-<html lang="{{{{HTML_LANG}}}}">
-  <head>
-{{{{> head}}}}
-    <script type="application/ld+json">
-      {ldtxt}
-    </script>
-  </head>
-
-  <body>
-{{{{> header}}}}
-
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">SciVelyx Notebook · v{{{{NOTEBOOK_VERSION}}}} · {"Windows, macOS &amp; Linux" if E else "Windows, macOS e Linux"}</p>
-            <h1 id="hero-title">Science in Motion. <span class="mark">Data in Focus.</span></h1>
-            <p class="lead">
-              {c["lead"]}
-            </p>
-            <div class="actions">
-              <a class="btn btn-primary" href="#features">{"What it does" if E else "O que faz"}</a>
-              <a class="btn btn-ghost" href="#download">{"See the download" if E else "Ver o download"}</a>
-            </div>
-            <div class="chips" aria-label="{'At a glance' if E else 'Em resumo'}">
-{chips}
-            </div>
-          </div>
-          <div class="hero-visual">
-            <article class="app-card featured">
-              <span class="status live">{"Installers next" if E else "Instaladores em breve"} · v{{{{NOTEBOOK_VERSION}}}}</span>
-              <h3>SciVelyx Notebook</h3>
-              <p>{card_txt}</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-{body}{download_section("notebook", "Notebook", "NOTEBOOK", lang, c["download_notes"], C["files"]).replace('<a href="docs/install/">Installation guide</a>.', '').replace('<a href="docs/install/">Guia de instalação</a>.', '')}
-{faq_section(lang, c["faq"], "notebook").replace(' <p class="lead">More in the <a href="docs/faq/">questions of the manual</a>.</p>', '').replace('<p class="lead">More in the <a href="docs/faq/">questions of the manual</a>.</p>', '').replace('<p class="lead">Mais nas <a href="docs/faq/">perguntas do manual</a>.</p>', '')}
-    </main>
-
-{{{{> footer}}}}
-  </body>
-</html>
-'''
-
+_NB = {}
+exec(open(Path(__file__).parent / "notebook_text.py").read(), _NB)
+_old = _NB["APPS"]["notebook"]
+NOTEBOOK = {
+    "name": "Notebook", "key": "NOTEBOOK", "hero": ("analysis",), "sections": nb_sections,
+    "files": [["…-windows-x64-setup.exe", "…-windows-x64-portable.zip"],
+              ["…-macos-arm64.dmg (Apple silicon)", "…-macos-x86_64.dmg (Intel)"],
+              ["…-linux-x86_64.tar.gz", "…-linux-x86_64.AppImage"]],
+}
+for _lang in ("en", "pt-br"):
+    _E = _lang == "en"
+    _c = _old[_lang]
+    NOTEBOOK[_lang] = {
+        "lead": _c["lead"], "chips": _c["chips"], "ld": _c["ld_desc"], "features": _c["features"], "faq": _c["faq"],
+        "hero_caption": ("Sources, a transcribed lecture, notes, and an analysis Mio wrote and ran after the yes, with "
+                         "its figure in the Studio." if _E else
+                         "Fontes, uma aula transcrita, notas e uma análise que a Mio escreveu e rodou depois do sim, com "
+                         "a figura no Studio."),
+        "hero_alt": ("SciVelyx Notebook window with the source list, a transcript, notes and the Studio with a fitted "
+                     "line." if _E else
+                     "Janela do SciVelyx Notebook com a lista de fontes, uma transcrição, notas e o Studio com uma reta "
+                     "ajustada."),
+        "download_notes": [("Models are not inside." if _E else "Os modelos não vêm dentro.",
+                            "The language, search, speech and voice models are downloaded once, from the program." if _E
+                            else "Os modelos de linguagem, busca, fala e voz são baixados uma vez, pelo programa.")],
+        "final": (("Try it with your own sources", "Open your next project in SciVelyx Notebook.",
+                   "Research with your own sources for Windows, macOS and Linux.") if _E else
+                  ("Experimente com as suas próprias fontes", "Abra o seu próximo projeto no SciVelyx Notebook.",
+                   "Pesquisa com as suas próprias fontes para Windows, macOS e Linux.")),
+    }
 
 for lang in ("en", "pt-br"):
     out = SITE / ("" if lang == "en" else "pt-br") / "notebook" / "index.html"
-    out.write_text(nb_render(lang), encoding="utf-8")
+    out.write_text(page("notebook", lang, NOTEBOOK), encoding="utf-8")
     print("wrote", out)

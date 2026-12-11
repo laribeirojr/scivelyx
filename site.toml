@@ -43,3 +43,6 @@ md = ["index", "install", "interface", "first-analysis", "formats", "materials",
 dft = ["index", "install", "inputs", "analyses", "siesta", "vaspkit", "structure-tools", "more-analyses", "runs",
        "scripts", "mio", "faq"]
 math = ["index", "install", "notebook", "mathematics", "functions", "graphics", "files", "xcos", "scripts", "mio", "faq"]
+# SciVelyx Notebook: written for the website from the program (tools/notebook_guide.py)
+notebook = ["index", "install", "sources", "search", "mio", "studio", "media", "library", "models", "command-line",
+            "faq"]

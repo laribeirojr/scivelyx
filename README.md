@@ -62,7 +62,9 @@ budget.
   WebP in `site/assets/<app>/`, puts each one at the end of the section it illustrates, leaves out development notes
   (version numbers in parentheses, clone instructions), and splits DFT's Analyses page in four. `install.md` and
   `faq.md` of both exist only here (`tools/extra_pages.py`); the three pages are written by `tools/make_app_pages2.py`. Then `python scripts/build_manual.py dft math`.
-- **SciVelyx Notebook:** page only; its manual and screenshots come when its source (Drive only) is here.
+- **SciVelyx Notebook:** its source is only in Drive (no repository). Its manual (11 pages, EN and PT) is written for
+  the website from the program by `python tools/notebook_guide.py . ../scivelyx-notebook`, which also converts its
+  screenshots (`docs/screenshots` of the source, taken from the real window) to `site/assets/notebook/`.
 - **Software registration (INPI, through Nupitec/CDT, UnB):** the `#registration` section of the home page lists the
   five applications as “Registration in progress”; change the line of an application when its registration number
   exists. Coverage percentages are internal: none on the site (removed from the MD page and guide on 2026-12-11).

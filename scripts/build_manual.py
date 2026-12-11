@@ -26,7 +26,7 @@ CONTENT = ROOT / "content"
 CONFIG = tomllib.loads((ROOT / "site.toml").read_text(encoding="utf-8"))
 OUT = SITE / "downloads"
 
-APPS = {"graphs": "Graphs", "md": "MD", "dft": "DFT", "math": "Math"}
+APPS = {"graphs": "Graphs", "md": "MD", "dft": "DFT", "math": "Math", "notebook": "Notebook"}
 MISSION = {  # what each application is, under the mission on the cover
     "md": {"en": "SciVelyx MD reads molecular-dynamics trajectories of materials and biomolecules, analyses them and "
                  "hands every result to SciVelyx Graphs as editable sheets and graphs.",
@@ -43,7 +43,13 @@ MISSION = {  # what each application is, under the mission on the cover
                    "an editable project.",
              "pt-br": "O SciVelyx Math faz matemática simbólica e numérica em cadernos, com as funções do Mathematica, "
                       "do Octave e do Scilab com os seus próprios nomes, e entrega cada gráfico ao SciVelyx Graphs "
-                      "como um projeto editável."}}
+                      "como um projeto editável."},
+    "notebook": {"en": "SciVelyx Notebook keeps the sources of a project — papers, documents, data, recordings and "
+                       "videos — searches them and answers questions about them with a local AI, every answer citing "
+                       "its passage.",
+                 "pt-br": "O SciVelyx Notebook guarda as fontes de um projeto — artigos, documentos, dados, gravações e "
+                          "vídeos — pesquisa-as e responde perguntas sobre elas com uma IA local, com cada resposta "
+                          "citando a sua passagem."}}
 TEXT = {
     "en": {"lang": "en-GB", "title": "SciVelyx Graphs", "subtitle": "User manual",
            "slogan": "Science in Motion. Data in Focus.", "version": "Version",

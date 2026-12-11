@@ -15,6 +15,7 @@
             "description": "A notebook for your own sources: papers, documents, data, audio and video, with cited answers from a local AI, summaries, study guides, audio overviews and links to SciVelyx Graphs and SciVelyx Math.",
             "softwareVersion": "{{NOTEBOOK_VERSION}}",
             "url": "{{SITE_URL}}notebook/",
+            "screenshot": "{{SITE_URL}}assets/notebook/analysis.webp",
             "featureList": [
               "A notebook is a folder: sources, notes and outputs as plain files, safe in a synced drive",
               "Sources: PDF (scanned too, by OCR), Word, web pages, e-books, slides, spreadsheets, notebooks, data, images, audio, video, YouTube captions, SciVelyx Graphs projects and SciVelyx Math notebooks",
@@ -27,6 +28,36 @@
               "Web search for new sources (OpenAlex, arXiv, Crossref, Wikipedia), only when you ask",
               "BibTeX and RIS, and Zotero",
               "Analyses with code, run only after your yes; results to SciVelyx Graphs"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{SITE_URL}}notebook/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do my documents leave my computer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The language, search, speech and voice models run locally. The network is used only for what you start, such as a web search for new sources or a connector you turned on."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which models does it use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open models you download once and run on your computer, with permissive licences. Nothing is bundled with the program."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I keep a notebook in Google Drive or Dropbox?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. A notebook is a folder of files written once and then renamed into place, with conflict copies and half-synced files handled, so a synced folder is safe."
+                }
+              }
             ]
           }
         ]
@@ -47,9 +78,11 @@
               Put the papers, documents, data, recordings and videos of a project in one notebook. Ask Mio and get answers that cite the passage they came from, make summaries and study guides, and listen to an overview. The language, speech and voice models run locally.
             </p>
             <div class="actions">
-              <a class="btn btn-primary" href="#features">What it does</a>
+              <a class="btn btn-primary" href="docs/">User manual</a>
               <a class="btn btn-ghost" href="#download">See the download</a>
+              <a class="btn btn-ghost" href="{{AROOT}}downloads/{{MANUAL_PDF}}">Manual (PDF)</a>
             </div>
+            <p class="fineprint">Testing phase next: the installers are being prepared. No account, no telemetry.</p>
             <div class="chips" aria-label="At a glance">
               <span class="chip"><strong>20+</strong> kinds of source</span>
               <span class="chip"><strong>100%</strong> of answers cite their passage</span>
@@ -57,87 +90,182 @@
             </div>
           </div>
           <div class="hero-visual">
-            <article class="app-card featured">
-              <span class="status live">Installers next · v{{NOTEBOOK_VERSION}}</span>
-              <h3>SciVelyx Notebook</h3>
-              <p>Version {{NOTEBOOK_VERSION}} is finished. Installers for Windows, macOS and Linux are next; pictures of the program and the user manual come with them.</p>
-            </article>
+            <a class="shot hero-shot" href="{{AROOT}}assets/notebook/analysis.webp" data-full="{{AROOT}}assets/notebook/analysis.webp"
+               data-caption="Sources, a transcribed lecture, notes, and an analysis Mio wrote and ran after the yes, with its figure in the Studio."
+               data-gallery="hero">
+              <img src="{{AROOT}}assets/notebook/analysis.webp" width="1500" height="860" fetchpriority="high" decoding="async"
+                   alt="SciVelyx Notebook window with the source list, a transcript, notes and the Studio with a fitted line." />
+            </a>
+            <span class="zoom-hint">Click the image to enlarge</span>
           </div>
         </div>
       </section>
 
-      <section id="features" class="section" aria-labelledby="features-title">
+      <section id="sources" class="section" aria-labelledby="sources-title">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">What it does</p>
-            <h2 id="features-title">From a pile of files to an answer you can check.</h2>
+            <p class="eyebrow">Sources</p>
+            <h2 id="sources-title">Everything a project collects, in one notebook.</h2>
             <p class="lead">
-              Every answer points back to the page, cell or minute it came from.
+              Papers and scans, documents and slides, tables, web pages, recordings and videos. Sources are read once and never changed; every passage keeps its page, cell or minute.
             </p>
           </div>
           <div class="mini-grid">
             <div class="mini-card">
               <span class="num">01</span>
-              <h3>Sources</h3>
-              <p><strong>Everything a project collects.</strong> Papers and scans, documents and slides, tables and data files, web pages, recordings and videos. Sources are read once and never changed; the original opens at the cited passage.</p>
+              <h3>Documents</h3>
+              <p>PDF (scanned too, by OCR), Word, OpenDocument, EPUB, HTML, Markdown, LaTeX, slides and spreadsheets.</p>
             </div>
             <div class="mini-card">
               <span class="num">02</span>
               <h3>Search</h3>
-              <p><strong>By words and by meaning.</strong> Accents folded, light stems in English, Portuguese and Spanish, close spellings, and a local meaning-based search that finds the passage even when the words differ. A Portuguese question can find an English source.</p>
+              <p>By words in English, Portuguese and Spanish, and by meaning with a local model, across languages.</p>
             </div>
             <div class="mini-card">
               <span class="num">03</span>
-              <h3>Mio</h3>
-              <p><strong>Answers that cite.</strong> Ask about one source, a few, or a whole notebook. Each sentence carries its citation, numbers are checked, and instructions hidden inside a source are ignored.</p>
+              <h3>Safe in a synced folder</h3>
+              <p>A notebook is a folder of plain files; conflict copies and half-synced files are found.</p>
             </div>
-            <div class="mini-card">
-              <span class="num">04</span>
-              <h3>Studio</h3>
-              <p><strong>Study and share.</strong> Summaries, briefings, timelines, mind maps, flashcards and quizzes with progress, and slide decks you can revise, saved as the file format you need.</p>
-            </div>
-            <div class="mini-card">
-              <span class="num">05</span>
-              <h3>Overviews</h3>
-              <p><strong>Listen to your sources.</strong> A podcast-style conversation of one to four voices, or narrated slides as a video, made with a voice model on your computer. Stop anywhere and ask Mio about that moment.</p>
-            </div>
-            <div class="mini-card">
-              <span class="num">06</span>
-              <h3>Suite</h3>
-              <p><strong>Connected to the rest.</strong> Math notebooks and Graphs projects are sources; tables and analysis results go to SciVelyx Graphs; references go to Zotero or BibTeX.</p>
-            </div>
+          </div>
+          <div class="gallery-pair" style="margin-top: 30px">
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/viewer.webp" data-full="{{AROOT}}assets/notebook/viewer.webp"
+                   data-caption="The source text with the cited passage highlighted." data-gallery="sources">
+                  <img src="{{AROOT}}assets/notebook/viewer.webp" width="1360" height="820" loading="lazy" decoding="async"
+                       alt="A notebook window with the source list, a source&#x27;s text with a highlighted passage, and notes." />
+                </a>
+              </div>
+              <figcaption>The source viewer. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/search.webp" data-full="{{AROOT}}assets/notebook/search.webp"
+                   data-caption="Search results with their citations and highlighted words." data-gallery="sources">
+                  <img src="{{AROOT}}assets/notebook/search.webp" width="1360" height="820" loading="lazy" decoding="async"
+                       alt="Search results, each with its source and the matching words highlighted." />
+                </a>
+              </div>
+              <figcaption>Cited search. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
           </div>
         </div>
       </section>
       <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
         <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Mio, the AI assistant</p>
-            <h2 id="mio-title">A local model, answers with citations, nothing without your yes.</h2>
-            <p class="lead">
-              Mio, the AI assistant of the suite, runs a language model on your computer. Nothing in your notebook is sent to a cloud service.
-            </p>
+          <div class="ai-grid landscape">
+            <div>
+              <p class="eyebrow">Mio, the AI assistant</p>
+              <h2 id="mio-title">Answers that cite the passage they came from.</h2>
+              <p class="lead">
+                Ask about one source, a few, or every notebook of a folder. Mio's language model runs on your computer; nothing in the notebook goes to a cloud service.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Cited.</strong> Every answer shows its passages, and each citation opens one.</li>
+                <li><strong>Checked.</strong> Numbers not in the passages and sentences without a citation are flagged.</li>
+                <li><strong>Honest.</strong> If the sources do not hold the answer, Mio says so.</li>
+                <li><strong>Across languages.</strong> A question in Portuguese finds an English paper.</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="docs/mio/">How Mio works</a>
+              </div>
+            </div>
+            <figure class="ai-palette">
+              <a class="shot" href="{{AROOT}}assets/notebook/mio.webp" data-full="{{AROOT}}assets/notebook/mio.webp"
+                 data-caption="Mio answers a question in Portuguese from an English source, with citations." data-gallery="mio">
+                <img src="{{AROOT}}assets/notebook/mio.webp" width="1500" height="860" loading="lazy" decoding="async"
+                     alt="The Mio panel with a cited answer beside the sources and notes." />
+              </a>
+              <figcaption>The Mio panel. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
           </div>
-          <ul class="feature-list">
-            <li><strong>Cited:</strong> every answer comes from the passages found in your sources and shows where.</li>
-            <li><strong>Checked:</strong> numbers in an answer are compared with the sources; a sentence without support is marked.</li>
-            <li><strong>Your yes first:</strong> analyses with code, web searches and connectors run only when you approve them, and the scripts are opened for you to read.</li>
-            <li><strong>MCP:</strong> other assistants can read your notebook through a read-only MCP server.</li>
-          </ul>
         </div>
       </section>
-      <section id="suite" class="section" aria-labelledby="suite-title">
+      <section id="studio" class="section" aria-labelledby="studio-title">
         <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">SciVelyx Suite</p>
-            <h2 id="suite-title">Part of one suite.</h2>
-            <p class="lead">
-              A notebook can hold SciVelyx Math notebooks and SciVelyx Graphs projects as sources, and can send cited tables and results back to SciVelyx Graphs. The applications share the project format, not code, so each one installs and runs on its own.
-            </p>
+          <div class="feature-split reverse">
+            <div class="feature-copy">
+              <p class="eyebrow">Studio</p>
+              <h2 id="studio-title">Study guides, slides and quizzes from your sources.</h2>
+              <p class="lead">
+                The Studio turns the ticked sources into outputs with every statement cited, and keeps them in the notebook to edit, study and export.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Outputs:</strong> study guide, briefing, report, key topics, FAQ, timeline, flashcards, quiz, slide deck, mind map.</li>
+                <li><strong>Files:</strong> PDF, Word, PowerPoint, Excel, Markdown, CSV, JSON.</li>
+                <li><strong>Transformations:</strong> summaries, key points, methods and paper analyses of one source, kept as insights.</li>
+                <li><strong>Analyses with code:</strong> Mio writes a Python script over your tables; it runs only after your yes, and its results go to SciVelyx Graphs.</li>
+              </ul>
+              <p><a class="text-link" href="docs/studio/">The Studio, step by step</a></p>
+            </div>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/studio.webp" data-full="{{AROOT}}assets/notebook/studio.webp"
+                   data-caption="The Studio dock with its outputs and a set of flashcards." data-gallery="studio">
+                  <img src="{{AROOT}}assets/notebook/studio.webp" width="1500" height="860" loading="lazy" decoding="async"
+                       alt="The Studio dock listing outputs, with flashcards shown below." />
+                </a>
+              </div>
+              <figcaption>The Studio. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
           </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="{{ROOT}}graphs/">SciVelyx Graphs</a>
-            <a class="btn btn-ghost" href="{{ROOT}}math/">SciVelyx Math</a>
+        </div>
+      </section>
+      <section id="audio" class="section" aria-labelledby="audio-title">
+        <div class="container">
+          <div class="feature-split">
+            <div class="feature-copy">
+              <p class="eyebrow">Audio and video</p>
+              <h2 id="audio-title">Listen to your sources.</h2>
+              <p class="lead">
+                Lectures, talks and podcasts are transcribed on your computer and cited by the minute. From the sources, the Studio writes a conversation of one to four voices and a local voice reads it.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Transcription:</strong> Whisper through whisper.cpp or faster-whisper; subtitles and YouTube captions read directly.</li>
+                <li><strong>Audio overviews:</strong> deep dive, brief, critique, debate or lecture, with citations; play, jump to a line, ask Mio about the moment, export MP3.</li>
+                <li><strong>Video overviews:</strong> a slide deck narrated as an MP4.</li>
+              </ul>
+              <p><a class="text-link" href="docs/media/">Audio and video</a></p>
+            </div>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/audio-overview.webp" data-full="{{AROOT}}assets/notebook/audio-overview.webp"
+                   data-caption="An audio overview in the Studio with its player and script." data-gallery="audio">
+                  <img src="{{AROOT}}assets/notebook/audio-overview.webp" width="1500" height="860" loading="lazy" decoding="async"
+                       alt="The Studio with an audio overview, its player and the first lines of its script." />
+                </a>
+              </div>
+              <figcaption>An audio overview. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="library" class="section" aria-labelledby="library-title">
+        <div class="container">
+          <div class="feature-split reverse">
+            <div class="feature-copy">
+              <p class="eyebrow">Library and the suite</p>
+              <h2 id="library-title">Every notebook, and the rest of the suite.</h2>
+              <p class="lead">
+                The library shows the notebooks of a folder; search them all or ask Mio across them. New sources come from the web when you ask, references go to Zotero, tables to SciVelyx Graphs.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Web:</strong> OpenAlex, arXiv, Crossref, Wikipedia or your SearXNG, each request after your yes.</li>
+                <li><strong>References:</strong> BibTeX, RIS and the Zotero on your computer.</li>
+                <li><strong>Suite:</strong> SciVelyx Graphs projects and SciVelyx Math notebooks are sources too.</li>
+              </ul>
+              <p><a class="text-link" href="docs/library/">Library, web and the suite</a></p>
+            </div>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/library.webp" data-full="{{AROOT}}assets/notebook/library.webp"
+                   data-caption="The notebook library: notebooks of a folder, recent items and a search across every notebook." data-gallery="library">
+                  <img src="{{AROOT}}assets/notebook/library.webp" width="1100" height="640" loading="lazy" decoding="async"
+                       alt="The library dialog with two notebooks and search results from both." />
+                </a>
+              </div>
+              <figcaption>The library. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -174,16 +302,16 @@
               <p>One AppImage that runs on most distributions, or a plain folder. x86_64.</p>
               <p><span class="status live">Installers next</span></p>
               <ul class="artifact-list">
-                <li><code>…-linux-x86_64.AppImage</code></li>
                 <li><code>…-linux-x86_64.tar.gz</code></li>
+                <li><code>…-linux-x86_64.AppImage</code></li>
               </ul>
             </article>
           </div>
           <ul class="download-notes">
-            <li><strong>Not code-signed yet.</strong> Windows SmartScreen may warn once (More info → Run anyway); on macOS, Control-click the app → Open the first time. </li>
+            <li><strong>Not code-signed yet.</strong> Windows SmartScreen may warn once (More info → Run anyway); on macOS, Control-click the app → Open the first time. <a href="docs/install/">Installation guide</a>.</li>
             <li><strong>Checksums.</strong> Every release publishes <code>SHA256SUMS.txt</code>.</li>
             <li><strong>Command line included.</strong> Every package also contains <code>scivelyx-notebook</code>.</li>
-            <li><strong>Models are not inside.</strong> The language, speech and voice models are downloaded once, from the program.</li>
+            <li><strong>Models are not inside.</strong> The language, search, speech and voice models are downloaded once, from the program.</li>
           </ul>
         </div>
       </section>
@@ -193,7 +321,7 @@
           <div class="section-head">
             <p class="eyebrow">FAQ</p>
             <h2 id="faq-title">Questions, answered plainly.</h2>
-           
+            <p class="lead">More in the <a href="docs/faq/">questions of the manual</a>.</p>
           </div>
           <div class="faq">
             <details>
@@ -212,6 +340,17 @@
         </div>
       </section>
 
+      <section class="final-cta" aria-labelledby="final-title">
+        <div class="container">
+          <p class="eyebrow eyebrow-center">Try it with your own sources</p>
+          <h2 id="final-title">Open your next project in SciVelyx Notebook.</h2>
+          <p>Research with your own sources for Windows, macOS and Linux.</p>
+          <div class="actions actions-center">
+            <a class="btn btn-primary" href="docs/">User manual</a>
+            <a class="btn btn-ghost" href="{{AROOT}}downloads/{{MANUAL_PDF}}">Manual (PDF)</a>
+          </div>
+        </div>
+      </section>
     </main>
 
 {{> footer}}

@@ -130,7 +130,7 @@ def common_values(rel_root: str, url_path: str, title: str, description: str, na
         "NOTEBOOK_VERSION": CONFIG["apps"]["notebook"]["version"], "AROOT": aroot, "HTML_LANG": L["html"], "OG_LOCALE": L["locale"], "OG_LOCALE_ALT": L["alt"],
         "MANUAL_PDF": manual_pdf(lang, app), "GRAPHS_MANUAL_PDF": manual_pdf(lang, "graphs"),
         "MD_MANUAL_PDF": manual_pdf(lang, "md"), "DFT_MANUAL_PDF": manual_pdf(lang, "dft"),
-        "MATH_MANUAL_PDF": manual_pdf(lang, "math"), "APP_SLUG": app, "APP_NAME": "SciVelyx " + APPS[app],
+        "MATH_MANUAL_PDF": manual_pdf(lang, "math"), "NOTEBOOK_MANUAL_PDF": manual_pdf(lang, "notebook"), "APP_SLUG": app, "APP_NAME": "SciVelyx " + APPS[app],
         "APP_VERSION": cur["version"], "APP_RELEASE_URL": cur["release_url"],
         "APP_RELEASES_URL": cur["releases_url"], "APP_ISSUES_URL": cur["issues_url"],
         "MD_VERSION": md["version"], "MD_RELEASE_URL": md["release_url"], "MD_RELEASES_URL": md["releases_url"],
@@ -167,10 +167,10 @@ NAV_MATH = {"en": [("Notebook", "#notebook"), ("Mathematics", "#mathematics"), (
                    ("Xcos", "#xcos"), ("Mio", "#mio"), ("Download", "#download"), ("Manual", "docs/")],
             "pt-br": [("Caderno", "#notebook"), ("Matemática", "#mathematics"), ("Gráficos", "#graphics"),
                       ("Xcos", "#xcos"), ("Mio", "#mio"), ("Baixar", "#download"), ("Manual", "docs/")]}
-NAV_NOTEBOOK = {"en": [("Sources", "#features"), ("Mio", "#mio"), ("Suite", "#suite"), ("Download", "#download"),
-                       ("FAQ", "#faq")],
-                "pt-br": [("Fontes", "#features"), ("Mio", "#mio"), ("Suíte", "#suite"), ("Baixar", "#download"),
-                          ("Perguntas", "#faq")]}
+NAV_NOTEBOOK = {"en": [("Sources", "#sources"), ("Mio", "#mio"), ("Studio", "#studio"), ("Audio", "#audio"),
+                       ("Download", "#download"), ("Manual", "docs/")],
+                "pt-br": [("Fontes", "#sources"), ("Mio", "#mio"), ("Studio", "#studio"), ("Áudio", "#audio"),
+                          ("Baixar", "#download"), ("Manual", "docs/")]}
 NAV_MD = {"en": [("Formats", "#formats"), ("Materials", "#materials"), ("Biomolecules", "#biomolecules"),
                  ("Pipeline", "#pipeline"), ("Scripts", "#scripts"), ("Download", "#download"), ("Manual", "docs/")],
           "pt-br": [("Formatos", "#formats"), ("Materiais", "#materials"), ("Biomoléculas", "#biomolecules"),
@@ -183,7 +183,7 @@ NAV_GRAPHS = {"en": [("Editing", "#editing"), ("Analysis", "#analysis"), ("Migra
                         ("Manual", "docs/")]}
 
 
-NAV_APP = {"graphs": NAV_GRAPHS, "md": NAV_MD, "dft": NAV_DFT, "math": NAV_MATH}
+NAV_APP = {"graphs": NAV_GRAPHS, "md": NAV_MD, "dft": NAV_DFT, "math": NAV_MATH, "notebook": NAV_NOTEBOOK}
 
 
 # ------------------------------------------------------------------ guides (Markdown)

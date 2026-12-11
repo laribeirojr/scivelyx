@@ -15,6 +15,7 @@
             "description": "Um caderno para as suas próprias fontes: artigos, documentos, dados, áudio e vídeo, com respostas citadas de uma IA local, resumos, guias de estudo, resumos em áudio e ligação com o SciVelyx Graphs e o SciVelyx Math.",
             "softwareVersion": "{{NOTEBOOK_VERSION}}",
             "url": "{{SITE_URL}}notebook/",
+            "screenshot": "{{SITE_URL}}assets/notebook/analysis.webp",
             "featureList": [
               "Um caderno é uma pasta: fontes, notas e saídas como arquivos simples, seguros em um drive sincronizado",
               "Fontes: PDF (inclusive digitalizado, por OCR), Word, páginas da web, e-books, slides, planilhas, cadernos, dados, imagens, áudio, vídeo, legendas do YouTube, projetos do SciVelyx Graphs e cadernos do SciVelyx Math",
@@ -27,6 +28,36 @@
               "Busca na web por novas fontes (OpenAlex, arXiv, Crossref, Wikipédia), só quando você pede",
               "BibTeX e RIS, e Zotero",
               "Análises com código, executadas só depois do seu sim; resultados para o SciVelyx Graphs"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{SITE_URL}}notebook/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Meus documentos saem do meu computador?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. Os modelos de linguagem, busca, fala e voz rodam localmente. A rede só é usada para o que você inicia, como uma busca na web por novas fontes ou um conector que você ligou."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quais modelos ele usa?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Modelos abertos que você baixa uma vez e roda no seu computador, com licenças permissivas. Nada vem embutido no programa."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Posso guardar um caderno no Google Drive ou no Dropbox?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Um caderno é uma pasta de arquivos escritos uma vez e depois renomeados no lugar, com cópias de conflito e arquivos meio sincronizados tratados, então uma pasta sincronizada é segura."
+                }
+              }
             ]
           }
         ]
@@ -47,9 +78,11 @@
               Reúna em um caderno os artigos, documentos, dados, gravações e vídeos de um projeto. Pergunte à Mio e receba respostas que citam a passagem de onde vieram, gere resumos e guias de estudo e ouça um resumo em áudio. Os modelos de linguagem, de fala e de voz rodam localmente.
             </p>
             <div class="actions">
-              <a class="btn btn-primary" href="#features">O que faz</a>
+              <a class="btn btn-primary" href="docs/">Manual do usuário</a>
               <a class="btn btn-ghost" href="#download">Ver o download</a>
+              <a class="btn btn-ghost" href="{{AROOT}}downloads/{{MANUAL_PDF}}">Manual (PDF)</a>
             </div>
+            <p class="fineprint">Fase de testes a seguir: os instaladores estão em preparação. Sem conta, sem telemetria.</p>
             <div class="chips" aria-label="Em resumo">
               <span class="chip"><strong>20+</strong> tipos de fonte</span>
               <span class="chip"><strong>100%</strong> das respostas citam a passagem</span>
@@ -57,87 +90,182 @@
             </div>
           </div>
           <div class="hero-visual">
-            <article class="app-card featured">
-              <span class="status live">Instaladores em breve · v{{NOTEBOOK_VERSION}}</span>
-              <h3>SciVelyx Notebook</h3>
-              <p>A versão {{NOTEBOOK_VERSION}} está concluída. Os instaladores para Windows, macOS e Linux vêm a seguir; as imagens do programa e o manual do usuário chegam junto com eles.</p>
-            </article>
+            <a class="shot hero-shot" href="{{AROOT}}assets/notebook/analysis.webp" data-full="{{AROOT}}assets/notebook/analysis.webp"
+               data-caption="Fontes, uma aula transcrita, notas e uma análise que a Mio escreveu e rodou depois do sim, com a figura no Studio."
+               data-gallery="hero">
+              <img src="{{AROOT}}assets/notebook/analysis.webp" width="1500" height="860" fetchpriority="high" decoding="async"
+                   alt="Janela do SciVelyx Notebook com a lista de fontes, uma transcrição, notas e o Studio com uma reta ajustada." />
+            </a>
+            <span class="zoom-hint">Clique na imagem para ampliar</span>
           </div>
         </div>
       </section>
 
-      <section id="features" class="section" aria-labelledby="features-title">
+      <section id="sources" class="section" aria-labelledby="sources-title">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">O que faz</p>
-            <h2 id="features-title">De uma pilha de arquivos a uma resposta que você pode conferir.</h2>
+            <p class="eyebrow">Fontes</p>
+            <h2 id="sources-title">Tudo o que um projeto reúne, em um caderno.</h2>
             <p class="lead">
-              Cada resposta aponta de volta para a página, a célula ou o minuto de onde veio.
+              Artigos e digitalizações, documentos e slides, tabelas, páginas da web, gravações e vídeos. As fontes são lidas uma vez e nunca alteradas; cada passagem guarda a sua página, célula ou minuto.
             </p>
           </div>
           <div class="mini-grid">
             <div class="mini-card">
               <span class="num">01</span>
-              <h3>Fontes</h3>
-              <p><strong>Tudo o que um projeto reúne.</strong> Artigos e digitalizações, documentos e slides, tabelas e arquivos de dados, páginas da web, gravações e vídeos. As fontes são lidas uma vez e nunca alteradas; o original abre na passagem citada.</p>
+              <h3>Documentos</h3>
+              <p>PDF (inclusive digitalizado, por OCR), Word, OpenDocument, EPUB, HTML, Markdown, LaTeX, slides e planilhas.</p>
             </div>
             <div class="mini-card">
               <span class="num">02</span>
               <h3>Busca</h3>
-              <p><strong>Por palavras e por significado.</strong> Acentos ignorados, radicais leves em inglês, português e espanhol, grafias próximas, e uma busca local por significado que acha a passagem mesmo quando as palavras mudam. Uma pergunta em português pode achar uma fonte em inglês.</p>
+              <p>Por palavras em inglês, português e espanhol, e por significado com um modelo local, entre línguas.</p>
             </div>
             <div class="mini-card">
               <span class="num">03</span>
-              <h3>Mio</h3>
-              <p><strong>Respostas que citam.</strong> Pergunte sobre uma fonte, algumas ou um caderno inteiro. Cada frase traz a sua citação, os números são conferidos e instruções escondidas dentro de uma fonte são ignoradas.</p>
+              <h3>Seguro numa pasta sincronizada</h3>
+              <p>Um caderno é uma pasta de arquivos simples; cópias de conflito e arquivos meio sincronizados são achados.</p>
             </div>
-            <div class="mini-card">
-              <span class="num">04</span>
-              <h3>Studio</h3>
-              <p><strong>Estudar e compartilhar.</strong> Resumos, briefings, linhas do tempo, mapas mentais, flashcards e questionários com progresso, e slides que você pode revisar, salvos no formato de arquivo de que você precisa.</p>
-            </div>
-            <div class="mini-card">
-              <span class="num">05</span>
-              <h3>Resumos em áudio</h3>
-              <p><strong>Ouça as suas fontes.</strong> Uma conversa estilo podcast de uma a quatro vozes, ou slides narrados em vídeo, feitos com um modelo de voz no seu computador. Pare em qualquer ponto e pergunte à Mio sobre aquele momento.</p>
-            </div>
-            <div class="mini-card">
-              <span class="num">06</span>
-              <h3>Suíte</h3>
-              <p><strong>Ligado ao resto.</strong> Cadernos do Math e projetos do Graphs são fontes; tabelas e resultados de análises vão ao SciVelyx Graphs; as referências vão ao Zotero ou ao BibTeX.</p>
-            </div>
+          </div>
+          <div class="gallery-pair" style="margin-top: 30px">
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/viewer.webp" data-full="{{AROOT}}assets/notebook/viewer.webp"
+                   data-caption="O texto da fonte com a passagem citada em destaque." data-gallery="sources">
+                  <img src="{{AROOT}}assets/notebook/viewer.webp" width="1360" height="820" loading="lazy" decoding="async"
+                       alt="Uma janela de caderno com a lista de fontes, o texto de uma fonte com uma passagem em destaque e as notas." />
+                </a>
+              </div>
+              <figcaption>O visualizador de fontes. <span class="zoom-hint">Clique para ampliar</span></figcaption>
+            </figure>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/search.webp" data-full="{{AROOT}}assets/notebook/search.webp"
+                   data-caption="Resultados de busca com as citações e as palavras em destaque." data-gallery="sources">
+                  <img src="{{AROOT}}assets/notebook/search.webp" width="1360" height="820" loading="lazy" decoding="async"
+                       alt="Resultados de busca, cada um com a sua fonte e as palavras encontradas em destaque." />
+                </a>
+              </div>
+              <figcaption>Busca citada. <span class="zoom-hint">Clique para ampliar</span></figcaption>
+            </figure>
           </div>
         </div>
       </section>
       <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
         <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Mio, a assistente de IA</p>
-            <h2 id="mio-title">Um modelo local, respostas com citações, nada sem o seu sim.</h2>
-            <p class="lead">
-              A Mio, a assistente de IA da suíte, roda um modelo de linguagem no seu computador. Nada do seu caderno é enviado a um serviço na nuvem.
-            </p>
+          <div class="ai-grid landscape">
+            <div>
+              <p class="eyebrow">Mio, a assistente de IA</p>
+              <h2 id="mio-title">Respostas que citam a passagem de onde vieram.</h2>
+              <p class="lead">
+                Pergunte sobre uma fonte, algumas, ou todos os cadernos de uma pasta. O modelo de linguagem da Mio roda no seu computador; nada do caderno vai para um serviço na nuvem.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Citada.</strong> Cada resposta mostra as suas passagens, e cada citação abre uma.</li>
+                <li><strong>Conferida.</strong> Números que não estão nas passagens e frases sem citação são marcados.</li>
+                <li><strong>Honesta.</strong> Se as fontes não têm a resposta, a Mio diz isso.</li>
+                <li><strong>Entre línguas.</strong> Uma pergunta em português acha um artigo em inglês.</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="docs/mio/">Como a Mio funciona</a>
+              </div>
+            </div>
+            <figure class="ai-palette">
+              <a class="shot" href="{{AROOT}}assets/notebook/mio.webp" data-full="{{AROOT}}assets/notebook/mio.webp"
+                 data-caption="A Mio responde a uma pergunta em português a partir de uma fonte em inglês, com citações." data-gallery="mio">
+                <img src="{{AROOT}}assets/notebook/mio.webp" width="1500" height="860" loading="lazy" decoding="async"
+                     alt="O painel da Mio com uma resposta citada ao lado das fontes e das notas." />
+              </a>
+              <figcaption>O painel da Mio. <span class="zoom-hint">Clique para ampliar</span></figcaption>
+            </figure>
           </div>
-          <ul class="feature-list">
-            <li><strong>Citada:</strong> cada resposta vem das passagens achadas nas suas fontes e mostra onde.</li>
-            <li><strong>Conferida:</strong> os números de uma resposta são comparados com as fontes; uma frase sem apoio é marcada.</li>
-            <li><strong>Primeiro o seu sim:</strong> análises com código, buscas na web e conectores só rodam quando você aprova, e os scripts abrem para você ler.</li>
-            <li><strong>MCP:</strong> outros assistentes podem ler o seu caderno por um servidor MCP somente de leitura.</li>
-          </ul>
         </div>
       </section>
-      <section id="suite" class="section" aria-labelledby="suite-title">
+      <section id="studio" class="section" aria-labelledby="studio-title">
         <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">SciVelyx Suite</p>
-            <h2 id="suite-title">Parte de uma só suíte.</h2>
-            <p class="lead">
-              Um caderno pode ter cadernos do SciVelyx Math e projetos do SciVelyx Graphs como fontes e pode enviar tabelas e resultados citados de volta ao SciVelyx Graphs. Os aplicativos compartilham o formato de projeto, não código; cada um se instala e roda sozinho.
-            </p>
+          <div class="feature-split reverse">
+            <div class="feature-copy">
+              <p class="eyebrow">Studio</p>
+              <h2 id="studio-title">Guias de estudo, slides e questionários a partir das suas fontes.</h2>
+              <p class="lead">
+                O Studio transforma as fontes marcadas em saídas com cada afirmação citada, e as guarda no caderno para editar, estudar e exportar.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Saídas:</strong> guia de estudo, briefing, relatório, tópicos, perguntas frequentes, linha do tempo, flashcards, questionário, slides, mapa mental.</li>
+                <li><strong>Arquivos:</strong> PDF, Word, PowerPoint, Excel, Markdown, CSV, JSON.</li>
+                <li><strong>Transformações:</strong> resumos, pontos principais, métodos e análises de artigo de uma fonte, guardados como insights.</li>
+                <li><strong>Análises com código:</strong> a Mio escreve um script Python sobre as suas tabelas; ele só roda depois do seu sim, e os resultados vão para o SciVelyx Graphs.</li>
+              </ul>
+              <p><a class="text-link" href="docs/studio/">O Studio, passo a passo</a></p>
+            </div>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/studio.webp" data-full="{{AROOT}}assets/notebook/studio.webp"
+                   data-caption="O painel Studio com as saídas e um conjunto de flashcards." data-gallery="studio">
+                  <img src="{{AROOT}}assets/notebook/studio.webp" width="1500" height="860" loading="lazy" decoding="async"
+                       alt="O painel Studio com a lista de saídas e flashcards abaixo." />
+                </a>
+              </div>
+              <figcaption>O Studio. <span class="zoom-hint">Clique para ampliar</span></figcaption>
+            </figure>
           </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="{{ROOT}}graphs/">SciVelyx Graphs</a>
-            <a class="btn btn-ghost" href="{{ROOT}}math/">SciVelyx Math</a>
+        </div>
+      </section>
+      <section id="audio" class="section" aria-labelledby="audio-title">
+        <div class="container">
+          <div class="feature-split">
+            <div class="feature-copy">
+              <p class="eyebrow">Áudio e vídeo</p>
+              <h2 id="audio-title">Ouça as suas fontes.</h2>
+              <p class="lead">
+                Aulas, palestras e podcasts são transcritos no seu computador e citados pelo minuto. A partir das fontes, o Studio escreve uma conversa de uma a quatro vozes e uma voz local a lê.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Transcrição:</strong> Whisper pelo whisper.cpp ou faster-whisper; legendas e legendas do YouTube lidas diretamente.</li>
+                <li><strong>Resumos em áudio:</strong> aprofundamento, resumo, crítica, debate ou aula, com citações; tocar, pular para uma fala, perguntar à Mio sobre o momento, exportar MP3.</li>
+                <li><strong>Resumos em vídeo:</strong> uma apresentação narrada em MP4.</li>
+              </ul>
+              <p><a class="text-link" href="docs/media/">Áudio e vídeo</a></p>
+            </div>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/audio-overview.webp" data-full="{{AROOT}}assets/notebook/audio-overview.webp"
+                   data-caption="Um resumo em áudio no Studio com o player e o roteiro." data-gallery="audio">
+                  <img src="{{AROOT}}assets/notebook/audio-overview.webp" width="1500" height="860" loading="lazy" decoding="async"
+                       alt="O Studio com um resumo em áudio, o player e as primeiras falas do roteiro." />
+                </a>
+              </div>
+              <figcaption>Um resumo em áudio. <span class="zoom-hint">Clique para ampliar</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="library" class="section" aria-labelledby="library-title">
+        <div class="container">
+          <div class="feature-split reverse">
+            <div class="feature-copy">
+              <p class="eyebrow">Biblioteca e a suíte</p>
+              <h2 id="library-title">Todos os cadernos, e o resto da suíte.</h2>
+              <p class="lead">
+                A biblioteca mostra os cadernos de uma pasta; pesquise todos ou pergunte à Mio sobre eles. Novas fontes vêm da web quando você pede, as referências vão para o Zotero, as tabelas para o SciVelyx Graphs.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Web:</strong> OpenAlex, arXiv, Crossref, Wikipédia ou o seu SearXNG, cada pedido depois do seu sim.</li>
+                <li><strong>Referências:</strong> BibTeX, RIS e o Zotero do seu computador.</li>
+                <li><strong>Suíte:</strong> Projetos do SciVelyx Graphs e cadernos do SciVelyx Math também são fontes.</li>
+              </ul>
+              <p><a class="text-link" href="docs/library/">Biblioteca, web e a suíte</a></p>
+            </div>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/notebook/library.webp" data-full="{{AROOT}}assets/notebook/library.webp"
+                   data-caption="A biblioteca de cadernos: os cadernos de uma pasta, os itens recentes e uma busca em todos os cadernos." data-gallery="library">
+                  <img src="{{AROOT}}assets/notebook/library.webp" width="1100" height="640" loading="lazy" decoding="async"
+                       alt="O diálogo da biblioteca com dois cadernos e resultados de busca dos dois." />
+                </a>
+              </div>
+              <figcaption>A biblioteca. <span class="zoom-hint">Clique para ampliar</span></figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -174,16 +302,16 @@
               <p>Um AppImage que roda na maioria das distribuições, ou uma pasta simples. x86_64.</p>
               <p><span class="status live">Instaladores em breve</span></p>
               <ul class="artifact-list">
-                <li><code>…-linux-x86_64.AppImage</code></li>
                 <li><code>…-linux-x86_64.tar.gz</code></li>
+                <li><code>…-linux-x86_64.AppImage</code></li>
               </ul>
             </article>
           </div>
           <ul class="download-notes">
-            <li><strong>Ainda sem assinatura de código.</strong> O Windows SmartScreen pode avisar uma vez (Mais informações → Executar assim mesmo); no macOS, Control-clique no app → Abrir na primeira vez. </li>
+            <li><strong>Ainda sem assinatura de código.</strong> O Windows SmartScreen pode avisar uma vez (Mais informações → Executar assim mesmo); no macOS, Control-clique no app → Abrir na primeira vez. <a href="docs/install/">Guia de instalação</a>.</li>
             <li><strong>Somas de verificação.</strong> Cada versão publica <code>SHA256SUMS.txt</code>.</li>
             <li><strong>Linha de comando incluída.</strong> Cada pacote também traz <code>scivelyx-notebook</code>.</li>
-            <li><strong>Os modelos não vêm dentro.</strong> Os modelos de linguagem, de fala e de voz são baixados uma vez, pelo programa.</li>
+            <li><strong>Os modelos não vêm dentro.</strong> Os modelos de linguagem, busca, fala e voz são baixados uma vez, pelo programa.</li>
           </ul>
         </div>
       </section>
@@ -193,7 +321,7 @@
           <div class="section-head">
             <p class="eyebrow">Perguntas</p>
             <h2 id="faq-title">Perguntas, respondidas sem rodeios.</h2>
-            
+            <p class="lead">Mais nas <a href="docs/faq/">perguntas do manual</a>.</p>
           </div>
           <div class="faq">
             <details>
@@ -212,6 +340,17 @@
         </div>
       </section>
 
+      <section class="final-cta" aria-labelledby="final-title">
+        <div class="container">
+          <p class="eyebrow eyebrow-center">Experimente com as suas próprias fontes</p>
+          <h2 id="final-title">Abra o seu próximo projeto no SciVelyx Notebook.</h2>
+          <p>Pesquisa com as suas próprias fontes para Windows, macOS e Linux.</p>
+          <div class="actions actions-center">
+            <a class="btn btn-primary" href="docs/">Manual do usuário</a>
+            <a class="btn btn-ghost" href="{{AROOT}}downloads/{{MANUAL_PDF}}">Manual (PDF)</a>
+          </div>
+        </div>
+      </section>
     </main>
 
 {{> footer}}
