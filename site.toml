@@ -19,6 +19,18 @@ releases_url = "https://github.com/laribeirojr/scivelyx-md-releases/releases"
 issues_url = "https://github.com/laribeirojr/scivelyx-md-releases/issues"
 youtube_url = "https://www.youtube.com/@SciVelyxSuite"
 
+# Applications whose development is finished but whose installers are not published yet: no release_url, so their
+# pages show the status instead of a download button, and they stay out of version.json. When the installers exist,
+# add release_url, releases_url and issues_url (as for graphs and md) and write the manual's order under [guides].
+[apps.dft]
+version = "0.23.2"
+
+[apps.math]
+version = "0.15.0"
+
+[apps.notebook]
+version = "0.10.0"
+
 [guides]
 # order of the SciVelyx Graphs guide pages (content/graphs/<name>.md); "index" is the guide's first page
 graphs = ["index", "install", "interface", "first-graph", "tutorials", "sheet", "editing", "analysis", "spectroscopy",

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{SITE_URL}}dft/#app",
+            "name": "SciVelyx DFT",
+            "applicationCategory": "ScientificApplication",
+            "operatingSystem": "Windows 10, Windows 11, macOS 11+, Linux",
+            "description": "Entrada e saída de códigos DFT: SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K e ABACUS, com editor de entradas, vista da estrutura, convergência, bandas, densidades de estados, densidades de carga, fônons e transporte, e cada resultado como planilhas e gráficos editáveis do SciVelyx Graphs.",
+            "softwareVersion": "{{DFT_VERSION}}",
+            "url": "{{SITE_URL}}dft/",
+            "featureList": [
+              "Entradas e saídas do SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K e ABACUS",
+              "Editor de entradas com realce, completar, unidades, ajuda e validação ao vivo; formulário e texto sempre em sincronia",
+              "Modelos por tarefa e por código",
+              "Energias, forças e tensões de cada passo iônico, com gráficos de convergência",
+              "Estruturas de bandas ao longo de caminhos k, DOS, DOS projetada, COOP/COHP e fat bands",
+              "Densidades de carga, potenciais e outras grades como cortes e isossuperfícies",
+              "Supercélulas, superfícies e defeitos",
+              "Fônons, resposta óptica e transporte (TranSIESTA e TBtrans)",
+              "Execução dos códigos no seu computador, em cluster (SLURM, PBS, Torque) ou por ssh",
+              "Console Python e scripts; cada resultado enviado ao SciVelyx Graphs como planilhas e gráficos editáveis"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{SITE_URL}}dft/#faq",
+            "mainEntity": [
+              {"@type": "Question", "name": "Quais códigos o SciVelyx DFT suporta?",
+               "acceptedAnswer": {"@type": "Answer", "text": "SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K e ABACUS."}},
+              {"@type": "Question", "name": "Preciso ter os códigos instalados?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Para ler e editar arquivos, não. Para rodar um cálculo pela janela, sim: o SciVelyx DFT inicia os programas que você instalou e não os inclui."}},
+              {"@type": "Question", "name": "Funciona com os meus arquivos do VASP, CASTEP ou FHI-aims?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Sim. Os leitores são conferidos com os arquivos que os próprios códigos escrevem, inclusive de rodadas reais."}}
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">SciVelyx DFT · v{{DFT_VERSION}} · Windows, macOS &amp; Linux</p>
+            <h1 id="hero-title">Da entrada à estrutura de bandas, <span class="mark">em uma só janela.</span></h1>
+            <p class="lead">
+              Escreva e confira a entrada do seu código DFT, leia o que ele calculou e acompanhe o cálculo até a figura: convergência, bandas, densidades de estados, densidades de carga, fônons e transporte. Cada resultado abre no SciVelyx Graphs como planilha e gráfico editáveis.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#features">O que faz</a>
+              <a class="btn btn-ghost" href="#status">Situação</a>
+              <a class="btn btn-ghost" href="{{ROOT}}#registration">Registro do programa</a>
+            </div>
+            <p class="fineprint">Sem conta, sem telemetria. Os arquivos ficam no seu computador.</p>
+            <div class="chips" aria-label="Em resumo">
+              <span class="chip"><strong>7</strong> códigos DFT</span>
+              <span class="chip"><strong>1</strong> janela para entrada e saída</span>
+              <span class="chip"><strong>0</strong> contas ou telemetria</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <article class="app-card featured">
+              <span class="status live">Instaladores em breve · v{{DFT_VERSION}}</span>
+              <h3>SciVelyx DFT</h3>
+              <p>O desenvolvimento da versão {{DFT_VERSION}} está concluído. Os instaladores para Windows, macOS e Linux são os próximos; o registro do programa está em andamento.</p>
+              <div class="actions">
+                <a class="btn btn-ghost" href="{{ROOT}}#apps">Ver todos os aplicativos</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">O que faz</p>
+            <h2 id="features-title">Os dois lados do cálculo.</h2>
+            <p class="lead">
+              A entrada que você vai rodar e a saída que voltou, no mesmo programa e com as mesmas verificações.
+            </p>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span class="num">01</span>
+              <h3>Entradas</h3>
+              <p><strong>Um editor para cada código.</strong> FDF, namelists do pw.x, INCAR, KPOINTS, POSCAR, .cell e .param do CASTEP, control.in e geometry.in do FHI-aims, entradas do CP2K e do ABACUS. As palavras-chave são completadas, explicadas e conferidas enquanto você digita; um formulário ao lado do texto edita o mesmo arquivo.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">02</span>
+              <h3>Saídas</h3>
+              <p><strong>Cada passo, lido.</strong> Energias, forças, tensões, posições, autovalores, níveis de Fermi, momentos magnéticos e cargas de cada passo iônico, com tabelas e gráficos. As saídas são lidas como os códigos as escrevem, e os testes as comparam com os arquivos dos próprios códigos.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">03</span>
+              <h3>Elétrons</h3>
+              <p><strong>Bandas, DOS e carga.</strong> Estruturas de bandas ao longo de caminhos de alta simetria, DOS e DOS projetada, análises de ligação, fat bands, e densidades de carga e potenciais desenhados como cortes e isossuperfícies.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">04</span>
+              <h3>Estruturas</h3>
+              <p><strong>Construir e converter.</strong> Leve estruturas de um código para outro, construa supercélulas, superfícies e defeitos e veja tudo em 3D. As trajetórias vão ao SciVelyx MD como arquivos.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">05</span>
+              <h3>Além do estado fundamental</h3>
+              <p><strong>Fônons, resposta, transporte.</strong> Dispersões e densidades de fônons, resposta óptica, massas efetivas, superfícies de Fermi e transporte com TranSIESTA e TBtrans.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">06</span>
+              <h3>Execução</h3>
+              <p><strong>Onde os códigos rodam.</strong> Inicie um cálculo no seu computador, envie-o ao SLURM, PBS ou Torque, ou rode por ssh, e leia os resultados quando terminar. Os códigos em si são instalados por você.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Mio, a assistente de IA</p>
+            <h2 id="mio-title">Descreva o cálculo. Confira. Depois escreva a entrada.</h2>
+            <p class="lead">
+              A Mio, a assistente de IA da suíte, roda um modelo de linguagem no seu computador. No SciVelyx DFT ela responde perguntas sobre os seus arquivos e propõe entradas.
+            </p>
+          </div>
+          <ul class="feature-list">
+                <li><strong>Sobre os seus arquivos:</strong> a energia do último passo, se uma rodada convergiu, o gap, as cargas — respondido pelos próprios leitores do programa.</li>
+                <li><strong>Uma entrada a partir de uma frase:</strong> uma entrada completa para qualquer um dos sete códigos, feita com os modelos do programa e conferida pelo verificador dele. Só é escrita depois do seu sim, ao lado da estrutura e nunca sobre um arquivo.</li>
+                <li><strong>Scripts e o manual:</strong> receitas de script testadas, respostas que seguem o guia do usuário.</li>
+                <li><strong>Conectores e MCP:</strong> desligados até você ligá-los, com cada chamada registrada; outros assistentes podem usar o SciVelyx DFT por MCP.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="suite" class="section" aria-labelledby="suite-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">SciVelyx Suite</p>
+            <h2 id="suite-title">Parte de uma só suíte.</h2>
+            <p class="lead">
+              Os resultados vão ao SciVelyx Graphs como planilhas e gráficos editáveis. Estruturas e trajetórias vão ao SciVelyx MD como arquivos. Os aplicativos compartilham o formato, não código; cada um se instala e roda sozinho.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="{{ROOT}}graphs/">SciVelyx Graphs</a>
+            <a class="btn btn-ghost" href="{{ROOT}}#apps">Ver todos os aplicativos</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="status" class="section panel-dark download-section" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Situação</p>
+            <h2 id="status-title">Em que pé está.</h2>
+            <p class="lead">
+              O SciVelyx DFT {{DFT_VERSION}} está concluído e aguarda os seus instaladores. Ainda não está na página de downloads.
+            </p>
+          </div>
+          <div class="download-grid three">
+            <article class="platform-card">
+              <h3>Instaladores</h3>
+              <p>Os instaladores para Windows, macOS e Linux estão em preparação. Esta página e os downloads da suíte avisarão quando a versão {{DFT_VERSION}} puder ser baixada.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Registro do programa</h3>
+              <p>O registro do programa no INPI, pelo centro de transferência de tecnologia da Universidade de Brasília (CDT/UnB, Nupitec), está em andamento para o SciVelyx DFT.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Licença</h3>
+              <p>Uso gratuito e distribuição gratuita sem alterações. Sem modificação e sem venda; o código-fonte não é distribuído.</p>
+            </article>
+          </div>
+          <ul class="download-notes">
+            <li><strong>Documentação.</strong> O manual do usuário e os vídeos tutoriais serão publicados neste site junto com os instaladores.</li>
+            <li><strong>Situação.</strong> Sem conta, sem telemetria. Os arquivos ficam no seu computador.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div class="section-head">
+            <p class="eyebrow">Perguntas</p>
+            <h2 id="faq-title">Perguntas, respondidas sem rodeios.</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Quais códigos o SciVelyx DFT suporta?</summary>
+              <p>SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K e ABACUS.</p>
+            </details>
+            <details>
+              <summary>Preciso ter os códigos instalados?</summary>
+              <p>Para ler e editar arquivos, não. Para rodar um cálculo pela janela, sim: o SciVelyx DFT inicia os programas que você instalou e não os inclui.</p>
+            </details>
+            <details>
+              <summary>Funciona com os meus arquivos do VASP, CASTEP ou FHI-aims?</summary>
+              <p>Sim. Os leitores são conferidos com os arquivos que os próprios códigos escrevem, inclusive de rodadas reais.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

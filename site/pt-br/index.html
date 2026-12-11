@@ -42,8 +42,8 @@
               Ferramentas rápidas, precisas e intuitivas para analisar e visualizar dados científicos, para que
               conjuntos de dados complexos virem conclusões claras. O <strong>SciVelyx Graphs</strong> faz figuras de
               publicação e analisa dados na tradição do Origin, SciDAVis e QtiPlot; o <strong>SciVelyx MD</strong>
-              visualiza e analisa simulações de dinâmica molecular como o OVITO e o VMD. A matemática simbólica e as
-              interfaces para programas de DFT vêm em seguida.
+              visualiza e analisa simulações de dinâmica molecular como o OVITO e o VMD. O <strong>SciVelyx DFT</strong>, o <strong>SciVelyx Math</strong> e o
+              <strong>SciVelyx Notebook</strong> completam a suíte.
             </p>
             <div class="actions">
               <a class="btn btn-primary" href="graphs/">Conheça o SciVelyx Graphs</a>
@@ -53,8 +53,8 @@
               Fase de testes: os downloads estão abertos a testadores convidados. Sem conta, sem telemetria.
             </p>
             <div class="chips" aria-label="Em resumo">
-              <span class="chip"><strong>2</strong> aplicativos em teste</span>
-              <span class="chip"><strong>2</strong> a caminho</span>
+              <span class="chip"><strong>5</strong> aplicativos</span>
+              <span class="chip"><strong>2</strong> em teste</span>
               <span class="chip"><strong>3</strong> sistemas operacionais</span>
             </div>
           </div>
@@ -108,22 +108,66 @@
               </div>
             </article>
             <article class="app-card">
-              <span class="status">Planejado</span>
-              <h3>SciVelyx Math</h3>
-              <p>
-                Matemática simbólica em cadernos: álgebra, cálculo, equações, séries e matrizes com saída
-                tipografada, parâmetros interativos e gráficos direto no SciVelyx.
-              </p>
-            </article>
-            <article class="app-card">
-              <span class="status">Planejado</span>
+              <span class="status">Instaladores em breve · v{{DFT_VERSION}}</span>
               <h3>SciVelyx DFT</h3>
               <p>
-                Entrada e saída para SIESTA, Quantum ESPRESSO, VASP, CASTEP e FHI-aims: entradas validadas,
-                convergência, estruturas de bandas, densidades de estados, cargas e fônons.
+                Entradas e saídas do SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K e ABACUS: editor de
+                entradas com validação ao vivo, convergência, bandas, densidades de estados, densidades de carga,
+                fônons e transporte, com resultados em planilhas e gráficos editáveis.
               </p>
+              <div class="actions">
+                <a class="btn btn-primary" href="dft/">Saiba mais</a>
+              </div>
+            </article>
+            <article class="app-card">
+              <span class="status">Instaladores em breve · v{{MATH_VERSION}}</span>
+              <h3>SciVelyx Math</h3>
+              <p>
+                Matemática simbólica e numérica em cadernos: álgebra, cálculo, equações, álgebra linear, funções
+                especiais e transformadas com saída tipografada, nomes de funções do Mathematica, Octave e Scilab, e
+                gráficos direto no SciVelyx Graphs.
+              </p>
+              <div class="actions">
+                <a class="btn btn-primary" href="math/">Saiba mais</a>
+              </div>
+            </article>
+            <article class="app-card">
+              <span class="status">Instaladores em breve · v{{NOTEBOOK_VERSION}}</span>
+              <h3>SciVelyx Notebook</h3>
+              <p>
+                Um caderno para as suas próprias fontes: artigos, documentos, dados, áudio e vídeo, com respostas que
+                citam a passagem de uma IA local, guias de estudo, resumos em áudio e ligação com o resto da suíte.
+              </p>
+              <div class="actions">
+                <a class="btn btn-primary" href="notebook/">Saiba mais</a>
+              </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section id="registration" class="section" aria-labelledby="registration-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Registro dos programas</p>
+            <h2 id="registration-title">Cada aplicativo tem o seu próprio registro.</h2>
+            <p class="lead">
+              Os programas da suíte estão sendo registrados como software no INPI, o instituto de propriedade
+              industrial do Brasil, pelo centro de transferência de tecnologia da Universidade de Brasília (CDT/UnB,
+              Nupitec). Cada aplicativo tem o seu registro, feito a partir do código-fonte de uma versão.
+            </p>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card"><h3>SciVelyx Graphs</h3><p>Registro em andamento.</p></div>
+            <div class="mini-card"><h3>SciVelyx MD</h3><p>Registro em andamento.</p></div>
+            <div class="mini-card"><h3>SciVelyx DFT</h3><p>Registro em andamento.</p></div>
+            <div class="mini-card"><h3>SciVelyx Math</h3><p>Registro em andamento.</p></div>
+            <div class="mini-card"><h3>SciVelyx Notebook</h3><p>Registro em andamento.</p></div>
+          </div>
+          <p class="fineprint">
+            Uso gratuito e distribuição gratuita sem alterações. Sem modificação e sem venda; o código-fonte não é
+            distribuído, apenas os instaladores.
+          </p>
         </div>
       </section>
 
@@ -209,10 +253,12 @@
               </p>
             </details>
             <details>
-              <summary>Quando chegam o SciVelyx Math e o SciVelyx DFT?</summary>
+              <summary>Quais aplicativos estão prontos?</summary>
               <p>
-                O SciVelyx MD já está em fase de testes. O SciVelyx DFT e o SciVelyx Math vêm em seguida; eles vão
-                compartilhar os arquivos de projeto, as planilhas e os gráficos do SciVelyx Graphs.
+                O SciVelyx Graphs e o SciVelyx MD estão em fase de testes. O SciVelyx DFT, o SciVelyx Math e o
+                SciVelyx Notebook estão concluídos e aguardam os instaladores; as páginas deles dizem o que cada um
+                faz. Os cinco trocam arquivos no mesmo formato de projeto, então um resultado calculado em um vira
+                gráfico no SciVelyx Graphs.
               </p>
             </details>
             <details>

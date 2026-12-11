@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{SITE_URL}}notebook/#app",
+            "name": "SciVelyx Notebook",
+            "applicationCategory": "ScientificApplication",
+            "operatingSystem": "Windows 10, Windows 11, macOS 11+, Linux",
+            "description": "Um caderno para as suas próprias fontes: artigos, documentos, dados, áudio e vídeo, com respostas citadas de uma IA local, resumos, guias de estudo, resumos em áudio e ligação com o SciVelyx Graphs e o SciVelyx Math.",
+            "softwareVersion": "{{NOTEBOOK_VERSION}}",
+            "url": "{{SITE_URL}}notebook/",
+            "featureList": [
+              "Um caderno é uma pasta: fontes, notas e saídas como arquivos simples, seguros em um drive sincronizado",
+              "Fontes: PDF (inclusive digitalizado, por OCR), Word, páginas da web, e-books, slides, planilhas, cadernos, dados, imagens, áudio, vídeo, legendas do YouTube, projetos do SciVelyx Graphs e cadernos do SciVelyx Math",
+              "Busca por palavras e por significado, com modelos multilíngues locais",
+              "A Mio responde citando a passagem; os números dela são conferidos com as fontes",
+              "Resumos, pontos principais, perguntas frequentes, guia de estudo, linha do tempo, briefing, mapa mental, flashcards, questionários e slides",
+              "Saídas em DOCX, PDF, Markdown, CSV, JSON, XLSX e PPTX",
+              "Resumos em áudio (de uma a quatro vozes) e resumos em vídeo narrados",
+              "Transcrição local de áudio e vídeo, com um player que pula para o momento citado",
+              "Busca na web por novas fontes (OpenAlex, arXiv, Crossref, Wikipédia), só quando você pede",
+              "BibTeX e RIS, e Zotero",
+              "Análises com código, executadas só depois do seu sim; resultados para o SciVelyx Graphs"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{SITE_URL}}notebook/#faq",
+            "mainEntity": [
+              {"@type": "Question", "name": "Meus documentos saem do meu computador?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Não. Os modelos de linguagem, busca, fala e voz rodam localmente. A rede só é usada para o que você inicia, como uma busca na web por novas fontes ou um conector que você ligou."}},
+              {"@type": "Question", "name": "Quais modelos ele usa?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Modelos abertos que você baixa uma vez e roda no seu computador, com licenças permissivas. Nada vem embutido no programa."}},
+              {"@type": "Question", "name": "Posso guardar um caderno no Google Drive ou no Dropbox?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Sim. Um caderno é uma pasta de arquivos escritos uma vez e depois renomeados no lugar, com cópias de conflito e arquivos meio sincronizados tratados, então uma pasta sincronizada é segura."}}
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">SciVelyx Notebook · v{{NOTEBOOK_VERSION}} · Windows, macOS &amp; Linux</p>
+            <h1 id="hero-title">Pesquise com as suas próprias fontes, <span class="mark">com uma IA que fica no seu computador.</span></h1>
+            <p class="lead">
+              Reúna em um caderno os artigos, documentos, dados, gravações e vídeos de um projeto. Pergunte à Mio e receba respostas que citam a passagem de onde vieram, gere resumos e guias de estudo e ouça um resumo em áudio. Os modelos de linguagem, de fala e de voz rodam localmente.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#features">O que faz</a>
+              <a class="btn btn-ghost" href="#status">Situação</a>
+              <a class="btn btn-ghost" href="{{ROOT}}#registration">Registro do programa</a>
+            </div>
+            <p class="fineprint">Sem conta, sem telemetria. Os arquivos ficam no seu computador.</p>
+            <div class="chips" aria-label="Em resumo">
+              <span class="chip"><strong>20+</strong> tipos de fonte</span>
+              <span class="chip"><strong>100%</strong> das respostas citam a passagem</span>
+              <span class="chip"><strong>0</strong> contas ou telemetria</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <article class="app-card featured">
+              <span class="status live">Instaladores em breve · v{{NOTEBOOK_VERSION}}</span>
+              <h3>SciVelyx Notebook</h3>
+              <p>O desenvolvimento da versão {{NOTEBOOK_VERSION}} está concluído. Os instaladores para Windows, macOS e Linux são os próximos; o registro do programa está em andamento.</p>
+              <div class="actions">
+                <a class="btn btn-ghost" href="{{ROOT}}#apps">Ver todos os aplicativos</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">O que faz</p>
+            <h2 id="features-title">De uma pilha de arquivos a uma resposta que você pode conferir.</h2>
+            <p class="lead">
+              Cada resposta aponta de volta para a página, a célula ou o minuto de onde veio.
+            </p>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span class="num">01</span>
+              <h3>Fontes</h3>
+              <p><strong>Tudo o que um projeto reúne.</strong> Artigos e digitalizações, documentos e slides, tabelas e arquivos de dados, páginas da web, gravações e vídeos. As fontes são lidas uma vez e nunca alteradas; o original abre na passagem citada.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">02</span>
+              <h3>Busca</h3>
+              <p><strong>Por palavras e por significado.</strong> Acentos ignorados, radicais leves em inglês, português e espanhol, grafias próximas, e uma busca local por significado que acha a passagem mesmo quando as palavras mudam. Uma pergunta em português pode achar uma fonte em inglês.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">03</span>
+              <h3>Mio</h3>
+              <p><strong>Respostas que citam.</strong> Pergunte sobre uma fonte, algumas ou um caderno inteiro. Cada frase traz a sua citação, os números são conferidos e instruções escondidas dentro de uma fonte são ignoradas.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">04</span>
+              <h3>Studio</h3>
+              <p><strong>Estudar e compartilhar.</strong> Resumos, briefings, linhas do tempo, mapas mentais, flashcards e questionários com progresso, e slides que você pode revisar, salvos no formato de arquivo de que você precisa.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">05</span>
+              <h3>Resumos em áudio</h3>
+              <p><strong>Ouça as suas fontes.</strong> Uma conversa estilo podcast de uma a quatro vozes, ou slides narrados em vídeo, feitos com um modelo de voz no seu computador. Pare em qualquer ponto e pergunte à Mio sobre aquele momento.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">06</span>
+              <h3>Suíte</h3>
+              <p><strong>Ligado ao resto.</strong> Cadernos do Math e projetos do Graphs são fontes; tabelas e resultados de análises vão ao SciVelyx Graphs; as referências vão ao Zotero ou ao BibTeX.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Mio, a assistente de IA</p>
+            <h2 id="mio-title">Um modelo local, respostas com citações, nada sem o seu sim.</h2>
+            <p class="lead">
+              A Mio, a assistente de IA da suíte, roda um modelo de linguagem no seu computador. Nada do seu caderno é enviado a um serviço na nuvem.
+            </p>
+          </div>
+          <ul class="feature-list">
+                <li><strong>Citada:</strong> cada resposta vem das passagens achadas nas suas fontes e mostra onde.</li>
+                <li><strong>Conferida:</strong> os números de uma resposta são comparados com as fontes; uma frase sem apoio é marcada.</li>
+                <li><strong>Primeiro o seu sim:</strong> análises com código, buscas na web e conectores só rodam quando você aprova, e os scripts abrem para você ler.</li>
+                <li><strong>MCP:</strong> outros assistentes podem ler o seu caderno por um servidor MCP somente de leitura.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="suite" class="section" aria-labelledby="suite-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">SciVelyx Suite</p>
+            <h2 id="suite-title">Parte de uma só suíte.</h2>
+            <p class="lead">
+              Um caderno pode ter cadernos do SciVelyx Math e projetos do SciVelyx Graphs como fontes e pode enviar tabelas e resultados citados de volta ao SciVelyx Graphs. Os aplicativos compartilham o formato de projeto, não código; cada um se instala e roda sozinho.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="{{ROOT}}graphs/">SciVelyx Graphs</a>
+            <a class="btn btn-ghost" href="{{ROOT}}#apps">Ver todos os aplicativos</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="status" class="section panel-dark download-section" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Situação</p>
+            <h2 id="status-title">Em que pé está.</h2>
+            <p class="lead">
+              O SciVelyx Notebook {{NOTEBOOK_VERSION}} está concluído e aguarda os seus instaladores. Ainda não está na página de downloads.
+            </p>
+          </div>
+          <div class="download-grid three">
+            <article class="platform-card">
+              <h3>Instaladores</h3>
+              <p>Os instaladores para Windows, macOS e Linux estão em preparação. Esta página e os downloads da suíte avisarão quando a versão {{NOTEBOOK_VERSION}} puder ser baixada.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Registro do programa</h3>
+              <p>O registro do programa no INPI, pelo centro de transferência de tecnologia da Universidade de Brasília (CDT/UnB, Nupitec), está em andamento para o SciVelyx Notebook.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Licença</h3>
+              <p>Uso gratuito e distribuição gratuita sem alterações. Sem modificação e sem venda; o código-fonte não é distribuído.</p>
+            </article>
+          </div>
+          <ul class="download-notes">
+            <li><strong>Documentação.</strong> O manual do usuário e os vídeos tutoriais serão publicados neste site junto com os instaladores.</li>
+            <li><strong>Situação.</strong> Sem conta, sem telemetria. Os arquivos ficam no seu computador.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div class="section-head">
+            <p class="eyebrow">Perguntas</p>
+            <h2 id="faq-title">Perguntas, respondidas sem rodeios.</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Meus documentos saem do meu computador?</summary>
+              <p>Não. Os modelos de linguagem, busca, fala e voz rodam localmente. A rede só é usada para o que você inicia, como uma busca na web por novas fontes ou um conector que você ligou.</p>
+            </details>
+            <details>
+              <summary>Quais modelos ele usa?</summary>
+              <p>Modelos abertos que você baixa uma vez e roda no seu computador, com licenças permissivas. Nada vem embutido no programa.</p>
+            </details>
+            <details>
+              <summary>Posso guardar um caderno no Google Drive ou no Dropbox?</summary>
+              <p>Sim. Um caderno é uma pasta de arquivos escritos uma vez e depois renomeados no lugar, com cópias de conflito e arquivos meio sincronizados tratados, então uma pasta sincronizada é segura.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

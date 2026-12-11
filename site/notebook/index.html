@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{SITE_URL}}notebook/#app",
+            "name": "SciVelyx Notebook",
+            "applicationCategory": "ScientificApplication",
+            "operatingSystem": "Windows 10, Windows 11, macOS 11+, Linux",
+            "description": "A notebook for your own sources: papers, documents, data, audio and video, with cited answers from a local AI, summaries, study guides, audio overviews and links to SciVelyx Graphs and SciVelyx Math.",
+            "softwareVersion": "{{NOTEBOOK_VERSION}}",
+            "url": "{{SITE_URL}}notebook/",
+            "featureList": [
+              "A notebook is a folder: sources, notes and outputs as plain files, safe in a synced drive",
+              "Sources: PDF (scanned too, by OCR), Word, web pages, e-books, slides, spreadsheets, notebooks, data, images, audio, video, YouTube captions, SciVelyx Graphs projects and SciVelyx Math notebooks",
+              "Search by words and by meaning, with local multilingual models",
+              "Mio answers with the passage cited; her numbers are checked against the sources",
+              "Summaries, key points, FAQ, study guide, timeline, briefing, mind map, flashcards, quizzes and slides",
+              "Outputs as DOCX, PDF, Markdown, CSV, JSON, XLSX and PPTX",
+              "Audio overviews (one to four voices) and narrated video overviews",
+              "Local transcription of audio and video, with a player that jumps to the cited moment",
+              "Web search for new sources (OpenAlex, arXiv, Crossref, Wikipedia), only when you ask",
+              "BibTeX and RIS, and Zotero",
+              "Analyses with code, run only after your yes; results to SciVelyx Graphs"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{SITE_URL}}notebook/#faq",
+            "mainEntity": [
+              {"@type": "Question", "name": "Do my documents leave my computer?",
+               "acceptedAnswer": {"@type": "Answer", "text": "No. The language, search, speech and voice models run locally. The network is used only for what you start, such as a web search for new sources or a connector you turned on."}},
+              {"@type": "Question", "name": "Which models does it use?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Open models you download once and run on your computer, with permissive licences. Nothing is bundled with the program."}},
+              {"@type": "Question", "name": "Can I keep a notebook in Google Drive or Dropbox?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Yes. A notebook is a folder of files written once and then renamed into place, with conflict copies and half-synced files handled, so a synced folder is safe."}}
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">SciVelyx Notebook · v{{NOTEBOOK_VERSION}} · Windows, macOS &amp; Linux</p>
+            <h1 id="hero-title">Research with your own sources, <span class="mark">and an AI that stays on your computer.</span></h1>
+            <p class="lead">
+              Put the papers, documents, data, recordings and videos of a project in one notebook. Ask Mio and get answers that cite the passage they came from, make summaries and study guides, and listen to an overview. The language, speech and voice models run locally.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#features">What it does</a>
+              <a class="btn btn-ghost" href="#status">Status</a>
+              <a class="btn btn-ghost" href="{{ROOT}}#registration">Software registration</a>
+            </div>
+            <p class="fineprint">No account, no telemetry. The files stay on your computer.</p>
+            <div class="chips" aria-label="At a glance">
+              <span class="chip"><strong>20+</strong> kinds of source</span>
+              <span class="chip"><strong>100%</strong> of answers cite their passage</span>
+              <span class="chip"><strong>0</strong> accounts or telemetry</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <article class="app-card featured">
+              <span class="status live">Installers next · v{{NOTEBOOK_VERSION}}</span>
+              <h3>SciVelyx Notebook</h3>
+              <p>Development of version {{NOTEBOOK_VERSION}} is finished. Installers for Windows, macOS and Linux are next; the software registration is in progress.</p>
+              <div class="actions">
+                <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">What it does</p>
+            <h2 id="features-title">From a pile of files to an answer you can check.</h2>
+            <p class="lead">
+              Every answer points back to the page, cell or minute it came from.
+            </p>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span class="num">01</span>
+              <h3>Sources</h3>
+              <p><strong>Everything a project collects.</strong> Papers and scans, documents and slides, tables and data files, web pages, recordings and videos. Sources are read once and never changed; the original opens at the cited passage.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">02</span>
+              <h3>Search</h3>
+              <p><strong>By words and by meaning.</strong> Accents folded, light stems in English, Portuguese and Spanish, close spellings, and a local meaning-based search that finds the passage even when the words differ. A Portuguese question can find an English source.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">03</span>
+              <h3>Mio</h3>
+              <p><strong>Answers that cite.</strong> Ask about one source, a few, or a whole notebook. Each sentence carries its citation, numbers are checked, and instructions hidden inside a source are ignored.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">04</span>
+              <h3>Studio</h3>
+              <p><strong>Study and share.</strong> Summaries, briefings, timelines, mind maps, flashcards and quizzes with progress, and slide decks you can revise, saved as the file format you need.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">05</span>
+              <h3>Overviews</h3>
+              <p><strong>Listen to your sources.</strong> A podcast-style conversation of one to four voices, or narrated slides as a video, made with a voice model on your computer. Stop anywhere and ask Mio about that moment.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">06</span>
+              <h3>Suite</h3>
+              <p><strong>Connected to the rest.</strong> Math notebooks and Graphs projects are sources; tables and analysis results go to SciVelyx Graphs; references go to Zotero or BibTeX.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Mio, the AI assistant</p>
+            <h2 id="mio-title">A local model, answers with citations, nothing without your yes.</h2>
+            <p class="lead">
+              Mio, the AI assistant of the suite, runs a language model on your computer. Nothing in your notebook is sent to a cloud service.
+            </p>
+          </div>
+          <ul class="feature-list">
+                <li><strong>Cited:</strong> every answer comes from the passages found in your sources and shows where.</li>
+                <li><strong>Checked:</strong> numbers in an answer are compared with the sources; a sentence without support is marked.</li>
+                <li><strong>Your yes first:</strong> analyses with code, web searches and connectors run only when you approve them, and the scripts are opened for you to read.</li>
+                <li><strong>MCP:</strong> other assistants can read your notebook through a read-only MCP server.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="suite" class="section" aria-labelledby="suite-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">SciVelyx Suite</p>
+            <h2 id="suite-title">Part of one suite.</h2>
+            <p class="lead">
+              A notebook can hold SciVelyx Math notebooks and SciVelyx Graphs projects as sources, and can send cited tables and results back to SciVelyx Graphs. The applications share the project format, not code, so each one installs and runs on its own.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="{{ROOT}}graphs/">SciVelyx Graphs</a>
+            <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="status" class="section panel-dark download-section" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Status</p>
+            <h2 id="status-title">Where it stands.</h2>
+            <p class="lead">
+              SciVelyx Notebook {{NOTEBOOK_VERSION}} is finished and waiting for its installers. It is not on the downloads page yet.
+            </p>
+          </div>
+          <div class="download-grid three">
+            <article class="platform-card">
+              <h3>Installers</h3>
+              <p>The installers for Windows, macOS and Linux are being prepared. This page and the downloads of the suite will say when version {{NOTEBOOK_VERSION}} can be downloaded.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Software registration</h3>
+              <p>The software registration with INPI, through the University of Brasília's technology transfer centre (CDT/UnB, Nupitec), is in progress for SciVelyx Notebook.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Licence</h3>
+              <p>Free to use, free to share unchanged. No modification and no sale; the source code is not distributed.</p>
+            </article>
+          </div>
+          <ul class="download-notes">
+            <li><strong>Documentation.</strong> The user manual and the video tutorials will be published on this site with the installers.</li>
+            <li><strong>Status.</strong> No account, no telemetry. The files stay on your computer.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div class="section-head">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Questions, answered plainly.</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Do my documents leave my computer?</summary>
+              <p>No. The language, search, speech and voice models run locally. The network is used only for what you start, such as a web search for new sources or a connector you turned on.</p>
+            </details>
+            <details>
+              <summary>Which models does it use?</summary>
+              <p>Open models you download once and run on your computer, with permissive licences. Nothing is bundled with the program.</p>
+            </details>
+            <details>
+              <summary>Can I keep a notebook in Google Drive or Dropbox?</summary>
+              <p>Yes. A notebook is a folder of files written once and then renamed into place, with conflict copies and half-synced files handled, so a synced folder is safe.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

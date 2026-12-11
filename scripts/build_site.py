@@ -57,19 +57,21 @@ LANGS = {
            "T": {"SKIP": "Skip to content", "HOME_LABEL": "SciVelyx Suite home", "SECTIONS": "Sections",
                  "DOWNLOAD": "Download", "LIGHT": "Switch to light theme", "DARK": "Switch to dark theme",
                  "LANGUAGE": "Language", "GUIDE": "SciVelyx {APP} user manual", "DOWNLOADS": "Downloads",
-                 "MANUAL_PDF": "User manual (PDF)", "LATEST": "Latest release", "REPORT": "Report a problem",
+                 "MANUAL_PDF": "User manual (PDF)", "STATUS": "Status", "LATEST": "Latest release", "REPORT": "Report a problem",
                  "PAGES": "Manual pages", "PREV": "Previous", "NEXT": "Next", "GUIDE_TITLE": "SciVelyx {APP} manual"}},
     "pt-br": {"prefix": "pt-br/", "html": "pt-BR", "locale": "pt_BR", "alt": "en_US",
               "pdf": "SciVelyx-{APP}-Manual-pt-br.pdf",
               "T": {"SKIP": "Pular para o conteúdo", "HOME_LABEL": "Início da SciVelyx Suite", "SECTIONS": "Seções",
                     "DOWNLOAD": "Baixar", "LIGHT": "Mudar para o tema claro", "DARK": "Mudar para o tema escuro",
                     "LANGUAGE": "Idioma", "GUIDE": "Manual do usuário do SciVelyx {APP}", "DOWNLOADS": "Downloads",
-                    "MANUAL_PDF": "Manual do usuário (PDF)", "LATEST": "Versão mais recente",
+                    "MANUAL_PDF": "Manual do usuário (PDF)", "STATUS": "Situação", "LATEST": "Versão mais recente",
                     "REPORT": "Relatar um problema", "PAGES": "Páginas do manual", "PREV": "Anterior",
                     "NEXT": "Próxima", "GUIDE_TITLE": "Manual do SciVelyx {APP}"}},
 }
 # applications with a page and a manual: key in site.toml → name in titles and PDF file names
-APPS = {"graphs": "Graphs", "md": "MD"}
+APPS = {"graphs": "Graphs", "md": "MD", "dft": "DFT", "math": "Math", "notebook": "Notebook"}
+# the applications that have a manual (guide pages under content/); the others have a page only, for now
+MANUAL_APPS = ("graphs", "md")
 
 
 def tr(lang: str, app: str = "graphs") -> dict:
@@ -108,12 +110,22 @@ def common_values(rel_root: str, url_path: str, title: str, description: str, na
     application of the page (the download button, the manual and the report links of its header and side bar)."""
     graphs = CONFIG["apps"]["graphs"]
     md = CONFIG["apps"]["md"]
-    cur = CONFIG["apps"][app]
+    cur = dict(CONFIG["apps"][app])
+    released = "release_url" in cur
+    for key in ("release_url", "releases_url", "issues_url"):   # not released yet: the suite's links
+        cur.setdefault(key, graphs[key])
     L = LANGS[lang]
     aroot = rel_root if aroot is None else aroot
     tvals = {f"T_{k}": v for k, v in tr(lang, app).items()}
+    T = tr(lang, app)
+    if released:
+        cta_href, cta_label = cur["release_url"], f'{T["DOWNLOAD"]} <span class="version">v{cur["version"]}</span>'
+    else:
+        cta_href, cta_label = "#status", f'{T["STATUS"]} <span class="version">v{cur["version"]}</span>'
     return {
-        **tvals, "AROOT": aroot, "HTML_LANG": L["html"], "OG_LOCALE": L["locale"], "OG_LOCALE_ALT": L["alt"],
+        **tvals, "APP_CTA_HREF": cta_href, "APP_CTA_LABEL": cta_label,
+        "DFT_VERSION": CONFIG["apps"]["dft"]["version"], "MATH_VERSION": CONFIG["apps"]["math"]["version"],
+        "NOTEBOOK_VERSION": CONFIG["apps"]["notebook"]["version"], "AROOT": aroot, "HTML_LANG": L["html"], "OG_LOCALE": L["locale"], "OG_LOCALE_ALT": L["alt"],
         "MANUAL_PDF": manual_pdf(lang, app), "GRAPHS_MANUAL_PDF": manual_pdf(lang, "graphs"),
         "MD_MANUAL_PDF": manual_pdf(lang, "md"), "APP_SLUG": app, "APP_NAME": "SciVelyx " + APPS[app],
         "APP_VERSION": cur["version"], "APP_RELEASE_URL": cur["release_url"],
@@ -138,10 +150,17 @@ def nav_links(items) -> str:
     return "\n".join(f'          <a href="{href}">{html.escape(label)}</a>' for label, href in items)
 
 
-NAV_SUITE = {"en": [("Applications", "#apps"), ("SciVelyx Graphs", "graphs/"), ("SciVelyx MD", "md/"),
-                     ("Principles", "#principles"), ("FAQ", "#faq")],
-             "pt-br": [("Aplicativos", "#apps"), ("SciVelyx Graphs", "graphs/"), ("SciVelyx MD", "md/"),
-                       ("Princípios", "#principles"), ("Perguntas", "#faq")]}
+NAV_SUITE = {"en": [("Applications", "#apps"), ("Graphs", "graphs/"), ("MD", "md/"), ("DFT", "dft/"),
+                     ("Math", "math/"), ("Notebook", "notebook/"), ("Registration", "#registration"),
+                     ("FAQ", "#faq")],
+             "pt-br": [("Aplicativos", "#apps"), ("Graphs", "graphs/"), ("MD", "md/"), ("DFT", "dft/"),
+                       ("Math", "math/"), ("Notebook", "notebook/"), ("Registro", "#registration"),
+                       ("Perguntas", "#faq")]}
+NAV_DFT = {"en": [("Features", "#features"), ("Mio", "#mio"), ("Suite", "#suite"), ("Status", "#status"),
+                  ("FAQ", "#faq")],
+           "pt-br": [("Recursos", "#features"), ("Mio", "#mio"), ("Suíte", "#suite"), ("Situação", "#status"),
+                     ("Perguntas", "#faq")]}
+NAV_MATH, NAV_NOTEBOOK = NAV_DFT, NAV_DFT
 NAV_MD = {"en": [("Formats", "#formats"), ("Materials", "#materials"), ("Biomolecules", "#biomolecules"),
                  ("Pipeline", "#pipeline"), ("Scripts", "#scripts"), ("Download", "#download"), ("Manual", "docs/")],
           "pt-br": [("Formatos", "#formats"), ("Materiais", "#materials"), ("Biomoléculas", "#biomolecules"),
@@ -346,10 +365,14 @@ def build() -> int:
         ("index.html", "index.html", "./", "", {
             "en": ("SciVelyx Suite — scientific software from the measurement to the paper",
                    "SciVelyx Suite: SciVelyx Graphs for publication figures and data analysis, SciVelyx MD for "
-                   "molecular dynamics, with SciVelyx Math and SciVelyx DFT to come. Science in Motion. Data in Focus."),
+                   "molecular dynamics, SciVelyx DFT for DFT inputs and outputs, SciVelyx Math for symbolic and "
+                   "numerical mathematics and SciVelyx Notebook for research with your own sources. "
+                   "Science in Motion. Data in Focus."),
             "pt-br": ("SciVelyx Suite — software científico da medida ao artigo",
-                      "SciVelyx Suite: SciVelyx Graphs para figuras de publicação e análise de dados, SciVelyx MD para "
-                      "dinâmica molecular; SciVelyx Math e SciVelyx DFT a caminho. Science in Motion. Data in Focus.")}, NAV_SUITE),
+                      "SciVelyx Suite: SciVelyx Graphs para figuras de publicação e análise de dados, SciVelyx MD "
+                      "para dinâmica molecular, SciVelyx DFT para entradas e saídas de DFT, SciVelyx Math para "
+                      "matemática simbólica e numérica e SciVelyx Notebook para pesquisar com as suas próprias "
+                      "fontes. Science in Motion. Data in Focus.")}, NAV_SUITE),
         ("graphs/index.html", "graphs/index.html", "../", "graphs/", {
             "en": ("SciVelyx Graphs — scientific graphs and data analysis",
                    "Publication figures, curve fitting, peak analysis, spectroscopy, statistics, matrices and Python "
@@ -367,6 +390,34 @@ def build() -> int:
                       "Trajetórias do LAMMPS, GROMACS, NAMD, AMBER e HOOMD-blue e estruturas de DFT: vista 3D, "
                       "pipeline de modificadores como no OVITO, análises de materiais e de biomoléculas, ReaxFF, e "
                       "cada resultado como planilhas e gráficos editáveis do SciVelyx Graphs.")}, NAV_MD),
+        ("dft/index.html", "dft/index.html", "../", "dft/", {
+            "en": ("SciVelyx DFT — inputs and outputs of DFT codes",
+                   "Read and write the inputs and outputs of SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K "
+                   "and ABACUS: an input editor with live validation, structures, convergence, bands, DOS, charge "
+                   "densities, phonons and transport, with every result as editable SciVelyx Graphs sheets and "
+                   "graphs."),
+            "pt-br": ("SciVelyx DFT — entradas e saídas de códigos DFT",
+                      "Leia e escreva as entradas e saídas do SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K "
+                      "e ABACUS: editor de entradas com validação ao vivo, estruturas, convergência, bandas, DOS, "
+                      "densidades de carga, fônons e transporte, com cada resultado como planilhas e gráficos "
+                      "editáveis do SciVelyx Graphs.")}, NAV_DFT),
+        ("math/index.html", "math/index.html", "../", "math/", {
+            "en": ("SciVelyx Math — symbolic and numerical mathematics in notebooks",
+                   "Algebra, calculus, equations, linear algebra, special functions, transforms and graphics in "
+                   "notebooks, with Mathematica, Octave and Scilab function names, block diagrams and every plot as "
+                   "an editable SciVelyx Graphs project."),
+            "pt-br": ("SciVelyx Math — matemática simbólica e numérica em cadernos",
+                      "Álgebra, cálculo, equações, álgebra linear, funções especiais, transformadas e gráficos em "
+                      "cadernos, com os nomes de funções do Mathematica, Octave e Scilab, diagramas de blocos e cada "
+                      "gráfico como um projeto editável do SciVelyx Graphs.")}, NAV_MATH),
+        ("notebook/index.html", "notebook/index.html", "../", "notebook/", {
+            "en": ("SciVelyx Notebook — research with your own sources, with a local AI",
+                   "Add papers, documents, data, audio and video to a notebook, ask Mio and get answers that cite "
+                   "the passage, make summaries, study guides and audio overviews, all on your computer."),
+            "pt-br": ("SciVelyx Notebook — pesquisa com as suas próprias fontes, com IA local",
+                      "Adicione artigos, documentos, dados, áudio e vídeo a um caderno, pergunte à Mio e receba "
+                      "respostas que citam a passagem, gere resumos, guias de estudo e resumos em áudio, tudo no seu "
+                      "computador.")}, NAV_NOTEBOOK),
         ("404.html", "404.html", "{{ABS}}", "404.html", {
             "en": ("Page not found — SciVelyx Suite", "This page does not exist.")}, NAV_SUITE),
     ]
@@ -383,12 +434,12 @@ def build() -> int:
             if dst == "404.html":                   # served from any depth: absolute paths under the base
                 r = aroot = f"{BASE}/"
                 links = [(label, r + href) for label, href in links]
-            app = "md" if src.startswith("md/") else "graphs"
+            app = src.split("/")[0] if src.split("/")[0] in APPS else "graphs"
             pages[L["prefix"] + dst] = fill(text, common_values(r, url, title, desc, nav_links(links), lang, aroot,
                                                                 app))
     for lang in LANGS:
         LANG = lang
-        for app in APPS:
+        for app in MANUAL_APPS:
             items = guides(lang, app)
             for k, g in enumerate(items):
                 dst, text = render_guide(g, items, k, lang, app)
@@ -402,7 +453,7 @@ def build() -> int:
     apps = CONFIG["apps"]
     (OUT / "version.json").write_text(json.dumps(
         {name: {"version": a["version"], "download": a["release_url"], "notes": a.get("releases_url", "")}
-         for name, a in apps.items()}, indent=1) + "\n", encoding="utf-8")
+         for name, a in apps.items() if "release_url" in a}, indent=1) + "\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
     urls = [SITE_URL + d.removesuffix("index.html") for d in pages if d != "404.html"]
     (OUT / "sitemap.xml").write_text(

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{SITE_URL}}math/#app",
+            "name": "SciVelyx Math",
+            "applicationCategory": "ScientificApplication",
+            "operatingSystem": "Windows 10, Windows 11, macOS 11+, Linux",
+            "description": "Symbolic and numerical mathematics in notebooks: algebra, calculus, equations, linear algebra, special functions, transforms and graphics, with Mathematica, Octave and Scilab function names, Xcos block diagrams and every plot as an editable SciVelyx Graphs project.",
+            "softwareVersion": "{{MATH_VERSION}}",
+            "url": "{{SITE_URL}}math/",
+            "featureList": [
+              "Notebook with code and text cells; results drawn as formulas, matrices and cases",
+              "Python with SymPy, mpmath, NumPy and SciPy",
+              "Mathematica's, Octave's and Scilab's functions under their own names",
+              "Mathematica syntax in %%mathematica cells; Mathematica .nb notebooks open as notebooks",
+              "Octave and Scilab .m and .sce files run by the Octave or Scilab you installed",
+              "Equations and ODE/PDE solving, linear algebra, special functions, number theory, transforms",
+              "Plots and animations that go to SciVelyx Graphs as editable projects",
+              "Xcos-style block diagrams, built in code or in an editor, and simulated",
+              "Units and the CODATA 2022 constants",
+              "Optional fast engines (SymEngine, FLINT) and C and Fortran code generation with your own compilers",
+              "Console, scripts, notebooks with parameters and batch runs; Jupyter .ipynb both ways"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{SITE_URL}}math/#faq",
+            "mainEntity": [
+              {"@type": "Question", "name": "Do I need Mathematica, Octave or Scilab?",
+               "acceptedAnswer": {"@type": "Answer", "text": "No. SciVelyx Math is Python (SymPy, mpmath, NumPy, SciPy) and does the computing itself. If you have Octave or Scilab installed, it can also run your .m and .sce files and exchange variables with them."}},
+              {"@type": "Question", "name": "Does it run the Wolfram Language?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Not all of it. Mathematica's functions are provided under their names on top of SymPy, and cells can be written in Mathematica syntax through the program's own parser. The manual will list what each function does and what is missing."}},
+              {"@type": "Question", "name": "Can I open my Jupyter notebooks?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Yes. Notebooks are saved as .svmath and as Jupyter .ipynb in both directions, and can be exported to HTML, PDF and LaTeX."}}
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">SciVelyx Math · v{{MATH_VERSION}} · Windows, macOS &amp; Linux</p>
+            <h1 id="hero-title">Symbolic and numerical mathematics, <span class="mark">typeset in a notebook.</span></h1>
+            <p class="lead">
+              Algebra, calculus, equations, linear algebra, special functions, transforms and graphics, written in Python and answered as formulas. Use the function names you know from Mathematica, Octave and Scilab, and send any plot to SciVelyx Graphs as an editable project.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#features">What it does</a>
+              <a class="btn btn-ghost" href="#status">Status</a>
+              <a class="btn btn-ghost" href="{{ROOT}}#registration">Software registration</a>
+            </div>
+            <p class="fineprint">No account, no telemetry. The files stay on your computer.</p>
+            <div class="chips" aria-label="At a glance">
+              <span class="chip"><strong>3</strong> function libraries by name</span>
+              <span class="chip"><strong>1</strong> notebook for text, code and plots</span>
+              <span class="chip"><strong>0</strong> accounts or telemetry</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <article class="app-card featured">
+              <span class="status live">Installers next · v{{MATH_VERSION}}</span>
+              <h3>SciVelyx Math</h3>
+              <p>Development of version {{MATH_VERSION}} is finished. Installers for Windows, macOS and Linux are next; the software registration is in progress.</p>
+              <div class="actions">
+                <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">What it does</p>
+            <h2 id="features-title">A notebook for the mathematics of a paper.</h2>
+            <p class="lead">
+              Write the derivation, check it numerically and draw the figure without leaving the page.
+            </p>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span class="num">01</span>
+              <h3>Algebra and calculus</h3>
+              <p><strong>Exact and in any precision.</strong> Simplify, expand, factor, differentiate, integrate, take limits and series. Results come back as typeset formulas, and numbers can be asked for at any precision.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">02</span>
+              <h3>Equations</h3>
+              <p><strong>Algebraic, ODE, PDE.</strong> Solve and reduce equations and systems, differential, difference and partial differential equations, eigenproblems and Green's functions, with the numerical solvers of Octave and Scilab beside them.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">03</span>
+              <h3>Linear algebra</h3>
+              <p><strong>Dense and sparse.</strong> Eigensystems, factorizations, matrix functions and exponentials, sparse matrices and iterative solvers, with the conventions (signs, orderings) of the programs whose names you use.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">04</span>
+              <h3>Functions and transforms</h3>
+              <p><strong>Special, integral, summation.</strong> Special functions, number theory, polynomials, combinatorics, Laplace, Fourier, Z and Hankel transforms, generating functions, vector analysis and wavelets.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">05</span>
+              <h3>Graphics</h3>
+              <p><strong>Every plot is a project.</strong> 2D and 3D plots, contours, streamlines, charts, and Manipulate and Animate. Send any figure to SciVelyx Graphs with its data, ready to edit and export.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">06</span>
+              <h3>Control and simulation</h3>
+              <p><strong>Xcos-style diagrams.</strong> Build a block diagram in code or in the diagram editor, simulate it, and read the signals back as sheets. Scilab's own diagrams open too.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Mio, the AI assistant</p>
+            <h2 id="mio-title">Say the computation. Check the cell. Then run it.</h2>
+            <p class="lead">
+              Mio, the AI assistant of the suite, runs a language model on your computer. In SciVelyx Math her action is a cell.
+            </p>
+          </div>
+          <ul class="feature-list">
+                <li><strong>A computation in words:</strong> “integrate x^2 sin(x) from 0 to pi”, “solve y'' + y = 0 with y(0)=1”, “eigenvalues of [[2, 1], [1, 2]]” become the cell you would write.</li>
+                <li><strong>Checked by a second route:</strong> the result is computed in Mio's own kernel and verified another way (an antiderivative differentiated back, a numerical quadrature, a substitution). The cell is added to your notebook only after your yes.</li>
+                <li><strong>Errors explained:</strong> when a cell fails, Mio reads the error with you and knows which functions of Mathematica, Octave and Scilab the program has.</li>
+                <li><strong>Scripts, connectors and MCP:</strong> tested script recipes; connectors off until you turn them on; other assistants can use SciVelyx Math through MCP.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="suite" class="section" aria-labelledby="suite-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">SciVelyx Suite</p>
+            <h2 id="suite-title">Part of one suite.</h2>
+            <p class="lead">
+              Every plot and table goes to SciVelyx Graphs as an editable project, and a real SciVelyx Graphs opens and draws what Math writes. The applications share the project format, not code, so each one installs and runs on its own.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="{{ROOT}}graphs/">SciVelyx Graphs</a>
+            <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="status" class="section panel-dark download-section" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Status</p>
+            <h2 id="status-title">Where it stands.</h2>
+            <p class="lead">
+              SciVelyx Math {{MATH_VERSION}} is finished and waiting for its installers. It is not on the downloads page yet.
+            </p>
+          </div>
+          <div class="download-grid three">
+            <article class="platform-card">
+              <h3>Installers</h3>
+              <p>The installers for Windows, macOS and Linux are being prepared. This page and the downloads of the suite will say when version {{MATH_VERSION}} can be downloaded.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Software registration</h3>
+              <p>The software registration with INPI, through the University of Brasília's technology transfer centre (CDT/UnB, Nupitec), is in progress for SciVelyx Math.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Licence</h3>
+              <p>Free to use, free to share unchanged. No modification and no sale; the source code is not distributed.</p>
+            </article>
+          </div>
+          <ul class="download-notes">
+            <li><strong>Documentation.</strong> The user manual and the video tutorials will be published on this site with the installers.</li>
+            <li><strong>Status.</strong> No account, no telemetry. The files stay on your computer.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div class="section-head">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Questions, answered plainly.</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Do I need Mathematica, Octave or Scilab?</summary>
+              <p>No. SciVelyx Math is Python (SymPy, mpmath, NumPy, SciPy) and does the computing itself. If you have Octave or Scilab installed, it can also run your .m and .sce files and exchange variables with them.</p>
+            </details>
+            <details>
+              <summary>Does it run the Wolfram Language?</summary>
+              <p>Not all of it. Mathematica's functions are provided under their names on top of SymPy, and cells can be written in Mathematica syntax through the program's own parser. The manual will list what each function does and what is missing.</p>
+            </details>
+            <details>
+              <summary>Can I open my Jupyter notebooks?</summary>
+              <p>Yes. Notebooks are saved as .svmath and as Jupyter .ipynb in both directions, and can be exported to HTML, PDF and LaTeX.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

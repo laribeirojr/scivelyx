@@ -1,7 +1,7 @@
 # SciVelyx Studio — the SciVelyx Suite website
 
 Source of the website of the **SciVelyx Suite**: one site for every application of the suite —
-SciVelyx Graphs and SciVelyx MD today; SciVelyx Math and SciVelyx DFT later — with a page per application,
+SciVelyx Graphs, MD, DFT, Math and Notebook — with a page per application,
 downloads that point to each application's releases repository, the FAQ and the user guides.
 
 Published with GitHub Pages at **https://laribeirojr.github.io/scivelyx/** (see “Publishing” below). The page is static: plain HTML, one stylesheet, a small script for the theme switch and the
@@ -14,6 +14,7 @@ site/
   index.html              suite home page
   graphs/index.html       SciVelyx Graphs page
   md/index.html           SciVelyx MD page
+  dft/ math/ notebook/    pages of SciVelyx DFT, Math and Notebook (index.html each; pt-br/ twins)
   404.html
   _partials/              head, header, footer and the guide-page template (included at build time)
   styles.css, site.js     design adapted from the MDraft site (MIT, see LICENSE-MDraft.txt)
@@ -51,6 +52,15 @@ budget.
   `site/pt-br/<name>/index.html`) in the `specs` of the build, and its guide folders `content/<name>/` and
   `content/pt-br/<name>/`. Pages of an application get `APP_*` values (version, release, issues) for the header
   button and the side bar of its manual.
+- **Application finished, installers not published yet** (SciVelyx DFT, Math and Notebook since 2026-12-11): an
+  `[apps.<name>]` table with only `version`. Its page then shows “Installers next” and a Status button instead of a
+  download, the footer's project links fall back to the suite's, and it stays out of `version.json`. When the
+  installers exist, add `release_url`, `releases_url` and `issues_url`, turn the status section of its page into a
+  download section (see `site/md/index.html`) and write the manual's order under `[guides]`; the manual pages and
+  screenshots (taken from the real program) are still to come for these three.
+- **Software registration (INPI, through Nupitec/CDT, UnB):** the `#registration` section of the home page lists the
+  five applications as “Registration in progress”; change the line of an application when its registration number
+  exists. Coverage percentages are internal: do not put them on new pages.
 - **Screenshots:** WebP in `site/assets/img/`, taken from the program in English.
 
 ## Two languages and the PDF manual

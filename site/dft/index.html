@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{SITE_URL}}dft/#app",
+            "name": "SciVelyx DFT",
+            "applicationCategory": "ScientificApplication",
+            "operatingSystem": "Windows 10, Windows 11, macOS 11+, Linux",
+            "description": "Input and output of DFT codes: SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS, with an input editor, structure view, convergence, bands, densities of states, charge densities, phonons and transport, and every result as editable SciVelyx Graphs sheets and graphs.",
+            "softwareVersion": "{{DFT_VERSION}}",
+            "url": "{{SITE_URL}}dft/",
+            "featureList": [
+              "SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS inputs and outputs",
+              "Input editor with highlighting, completion, units, help and live validation; form and text kept in step",
+              "Templates per task and per code",
+              "Energies, forces and stress of every ionic step, with convergence graphs",
+              "Band structures along k-paths, DOS, projected DOS, COOP/COHP and fat bands",
+              "Charge densities, potentials and other grids as cuts and isosurfaces",
+              "Supercells, surfaces and defects",
+              "Phonons, optical response and transport (TranSIESTA and TBtrans)",
+              "Run the codes locally, on a cluster (SLURM, PBS, Torque) or over ssh",
+              "Python console and scripts; every result sent to SciVelyx Graphs as editable sheets and graphs"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{SITE_URL}}dft/#faq",
+            "mainEntity": [
+              {"@type": "Question", "name": "Which codes does SciVelyx DFT support?",
+               "acceptedAnswer": {"@type": "Answer", "text": "SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS."}},
+              {"@type": "Question", "name": "Do I need the codes installed?",
+               "acceptedAnswer": {"@type": "Answer", "text": "To read and edit files, no. To run a calculation from the window, yes: SciVelyx DFT starts the programs you have installed, and does not include them."}},
+              {"@type": "Question", "name": "Does it work with my VASP, CASTEP or FHI-aims files?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Yes. The readers are checked against the files the codes themselves write, including real runs."}}
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">SciVelyx DFT · v{{DFT_VERSION}} · Windows, macOS &amp; Linux</p>
+            <h1 id="hero-title">From the input to the band structure, <span class="mark">in one window.</span></h1>
+            <p class="lead">
+              Write and check the input of your DFT code, read what it computed, and follow the calculation to the figure: convergence, bands, densities of states, charge densities, phonons and transport. Every result opens in SciVelyx Graphs as an editable sheet and graph.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#features">What it does</a>
+              <a class="btn btn-ghost" href="#status">Status</a>
+              <a class="btn btn-ghost" href="{{ROOT}}#registration">Software registration</a>
+            </div>
+            <p class="fineprint">No account, no telemetry. The files stay on your computer.</p>
+            <div class="chips" aria-label="At a glance">
+              <span class="chip"><strong>7</strong> DFT codes</span>
+              <span class="chip"><strong>1</strong> window for input and output</span>
+              <span class="chip"><strong>0</strong> accounts or telemetry</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <article class="app-card featured">
+              <span class="status live">Installers next · v{{DFT_VERSION}}</span>
+              <h3>SciVelyx DFT</h3>
+              <p>Development of version {{DFT_VERSION}} is finished. Installers for Windows, macOS and Linux are next; the software registration is in progress.</p>
+              <div class="actions">
+                <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">What it does</p>
+            <h2 id="features-title">Both sides of the calculation.</h2>
+            <p class="lead">
+              The input you are about to run and the output you got back, in the same program and with the same checks.
+            </p>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span class="num">01</span>
+              <h3>Inputs</h3>
+              <p><strong>An editor for each code.</strong> FDF, pw.x namelists, INCAR, KPOINTS, POSCAR, CASTEP's .cell and .param, FHI-aims' control.in and geometry.in, CP2K and ABACUS inputs. Keywords are completed, explained and checked while you type; a form beside the text edits the same file.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">02</span>
+              <h3>Outputs</h3>
+              <p><strong>Every step, read.</strong> Energies, forces, stress, positions, eigenvalues, Fermi levels, magnetic moments and charges of every ionic step, with tables and graphs. Outputs are read as the codes write them, and the tests compare them with the codes' own files.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">03</span>
+              <h3>Electrons</h3>
+              <p><strong>Bands, DOS and charge.</strong> Band structures along high-symmetry paths, DOS and projected DOS, bond analyses, fat bands, and charge densities and potentials drawn as cuts and isosurfaces.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">04</span>
+              <h3>Structures</h3>
+              <p><strong>Build and convert.</strong> Move structures between the codes, build supercells, surfaces and defects, and look at them in 3D. Trajectories go to SciVelyx MD as files.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">05</span>
+              <h3>Beyond the ground state</h3>
+              <p><strong>Phonons, response, transport.</strong> Phonon dispersions and densities, optical response, effective masses, Fermi surfaces, and transport with TranSIESTA and TBtrans.</p>
+            </div>
+            <div class="mini-card">
+              <span class="num">06</span>
+              <h3>Running</h3>
+              <p><strong>Where the codes run.</strong> Start a calculation on your computer, submit it to SLURM, PBS or Torque, or run it over ssh, and read the results when it ends. The codes themselves are installed by you.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Mio, the AI assistant</p>
+            <h2 id="mio-title">Describe the calculation. Check it. Then write the input.</h2>
+            <p class="lead">
+              Mio, the AI assistant of the suite, runs a language model on your computer. In SciVelyx DFT she answers questions about your files and proposes inputs.
+            </p>
+          </div>
+          <ul class="feature-list">
+                <li><strong>About your files:</strong> the energy of the last step, whether a run converged, the gap, the charges — answered by the program's own readers.</li>
+                <li><strong>An input from a sentence:</strong> a complete input for any of the seven codes, made with the program's templates and checked by its checker. It is written only after you say yes, next to the structure and never over a file.</li>
+                <li><strong>Scripts and the manual:</strong> tested script recipes, answers that follow the user guide.</li>
+                <li><strong>Connectors and MCP:</strong> switched off until you turn them on, with every call recorded; other assistants can use SciVelyx DFT through MCP.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="suite" class="section" aria-labelledby="suite-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">SciVelyx Suite</p>
+            <h2 id="suite-title">Part of one suite.</h2>
+            <p class="lead">
+              Results go to SciVelyx Graphs as editable sheets and graphs. Structures and trajectories go to SciVelyx MD as files. The applications share the format, not code, so each one installs and runs on its own.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="{{ROOT}}graphs/">SciVelyx Graphs</a>
+            <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="status" class="section panel-dark download-section" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Status</p>
+            <h2 id="status-title">Where it stands.</h2>
+            <p class="lead">
+              SciVelyx DFT {{DFT_VERSION}} is finished and waiting for its installers. It is not on the downloads page yet.
+            </p>
+          </div>
+          <div class="download-grid three">
+            <article class="platform-card">
+              <h3>Installers</h3>
+              <p>The installers for Windows, macOS and Linux are being prepared. This page and the downloads of the suite will say when version {{DFT_VERSION}} can be downloaded.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Software registration</h3>
+              <p>The software registration with INPI, through the University of Brasília's technology transfer centre (CDT/UnB, Nupitec), is in progress for SciVelyx DFT.</p>
+            </article>
+            <article class="platform-card">
+              <h3>Licence</h3>
+              <p>Free to use, free to share unchanged. No modification and no sale; the source code is not distributed.</p>
+            </article>
+          </div>
+          <ul class="download-notes">
+            <li><strong>Documentation.</strong> The user manual and the video tutorials will be published on this site with the installers.</li>
+            <li><strong>Status.</strong> No account, no telemetry. The files stay on your computer.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div class="section-head">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Questions, answered plainly.</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Which codes does SciVelyx DFT support?</summary>
+              <p>SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS.</p>
+            </details>
+            <details>
+              <summary>Do I need the codes installed?</summary>
+              <p>To read and edit files, no. To run a calculation from the window, yes: SciVelyx DFT starts the programs you have installed, and does not include them.</p>
+            </details>
+            <details>
+              <summary>Does it work with my VASP, CASTEP or FHI-aims files?</summary>
+              <p>Yes. The readers are checked against the files the codes themselves write, including real runs.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>
