@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the PDF user manuals of SciVelyx Graphs and SciVelyx MD from the same Markdown pages as the website.
+"""Build the PDF user manuals of the SciVelyx applications from the same Markdown pages as the website.
 
     python scripts/build_manual.py              # every application and language → site/downloads/SciVelyx-<App>-Manual-<lang>.pdf
     python scripts/build_manual.py pt-br        # one language
@@ -26,12 +26,24 @@ CONTENT = ROOT / "content"
 CONFIG = tomllib.loads((ROOT / "site.toml").read_text(encoding="utf-8"))
 OUT = SITE / "downloads"
 
-APPS = {"graphs": "Graphs", "md": "MD"}
+APPS = {"graphs": "Graphs", "md": "MD", "dft": "DFT", "math": "Math"}
 MISSION = {  # what each application is, under the mission on the cover
     "md": {"en": "SciVelyx MD reads molecular-dynamics trajectories of materials and biomolecules, analyses them and "
                  "hands every result to SciVelyx Graphs as editable sheets and graphs.",
            "pt-br": "O SciVelyx MD lê trajetórias de dinâmica molecular de materiais e de biomoléculas, analisa-as e "
-                    "entrega cada resultado ao SciVelyx Graphs como planilhas e gráficos editáveis."}}
+                    "entrega cada resultado ao SciVelyx Graphs como planilhas e gráficos editáveis."},
+    "dft": {"en": "SciVelyx DFT prepares, runs and analyses density-functional calculations of SIESTA, Quantum ESPRESSO, "
+                  "VASP, CASTEP, FHI-aims, CP2K and ABACUS, and hands every result to SciVelyx Graphs as editable "
+                  "sheets and graphs.",
+            "pt-br": "O SciVelyx DFT prepara, roda e analisa cálculos de teoria do funcional da densidade do SIESTA, "
+                     "Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K e ABACUS, e entrega cada resultado ao SciVelyx "
+                     "Graphs como planilhas e gráficos editáveis."},
+    "math": {"en": "SciVelyx Math does symbolic and numerical mathematics in notebooks, with the functions of "
+                   "Mathematica, Octave and Scilab under their own names, and hands every graph to SciVelyx Graphs as "
+                   "an editable project.",
+             "pt-br": "O SciVelyx Math faz matemática simbólica e numérica em cadernos, com as funções do Mathematica, "
+                      "do Octave e do Scilab com os seus próprios nomes, e entrega cada gráfico ao SciVelyx Graphs "
+                      "como um projeto editável."}}
 TEXT = {
     "en": {"lang": "en-GB", "title": "SciVelyx Graphs", "subtitle": "User manual",
            "slogan": "Science in Motion. Data in Focus.", "version": "Version",
@@ -58,6 +70,7 @@ def site_url() -> str:
 def chapter(slug: str, text: str, tmp: Path, slugs: list) -> str:
     """One page of the website → one chapter of the PDF."""
     text = re.sub(r"\{:[^}]*\}", "", text)                                 # attr_list
+    text = re.sub(r"\{\{([A-Z]+)_VERSION\}\}", lambda m: CONFIG["apps"][m.group(1).lower()]["version"], text)
     text = re.sub(r'<div class="manual-download">.*?</div>\s*', "", text, flags=re.S)
     text = re.sub(r"^The PDF has the same chapters.*?\n\n", "", text, flags=re.M)
     text = re.sub(r"^O PDF tem os mesmos capítulos.*?\n\n", "", text, flags=re.M)
@@ -87,11 +100,11 @@ def chapter(slug: str, text: str, tmp: Path, slugs: list) -> str:
         if h.startswith("downloads/") or h.startswith("assets/"):
             return label
         h = h.split("#")[0].strip("/")
-        h = re.sub(r"^(graphs|md)/docs", "", h).strip("/").removeprefix("../").strip("/")
+        h = re.sub(r"^(" + "|".join(APPS) + r")/docs", "", h).strip("/").removeprefix("../").strip("/")
         target = h.split("/")[-1] if h else "index"
         if target in slugs:
             return f"[{label}](#ch-{target})"
-        if h in ("graphs", "md", "") or "download" in href:
+        if h in (*APPS, "") or "download" in href:
             return label
         return label
     text = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)", link, text)

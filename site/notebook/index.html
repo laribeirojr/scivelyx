@@ -28,18 +28,6 @@
               "BibTeX and RIS, and Zotero",
               "Analyses with code, run only after your yes; results to SciVelyx Graphs"
             ]
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "{{SITE_URL}}notebook/#faq",
-            "mainEntity": [
-              {"@type": "Question", "name": "Do my documents leave my computer?",
-               "acceptedAnswer": {"@type": "Answer", "text": "No. The language, search, speech and voice models run locally. The network is used only for what you start, such as a web search for new sources or a connector you turned on."}},
-              {"@type": "Question", "name": "Which models does it use?",
-               "acceptedAnswer": {"@type": "Answer", "text": "Open models you download once and run on your computer, with permissive licences. Nothing is bundled with the program."}},
-              {"@type": "Question", "name": "Can I keep a notebook in Google Drive or Dropbox?",
-               "acceptedAnswer": {"@type": "Answer", "text": "Yes. A notebook is a folder of files written once and then renamed into place, with conflict copies and half-synced files handled, so a synced folder is safe."}}
-            ]
           }
         ]
       }
@@ -54,16 +42,14 @@
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">SciVelyx Notebook · v{{NOTEBOOK_VERSION}} · Windows, macOS &amp; Linux</p>
-            <h1 id="hero-title">Research with your own sources, <span class="mark">and an AI that stays on your computer.</span></h1>
+            <h1 id="hero-title">Science in Motion. <span class="mark">Data in Focus.</span></h1>
             <p class="lead">
               Put the papers, documents, data, recordings and videos of a project in one notebook. Ask Mio and get answers that cite the passage they came from, make summaries and study guides, and listen to an overview. The language, speech and voice models run locally.
             </p>
             <div class="actions">
               <a class="btn btn-primary" href="#features">What it does</a>
-              <a class="btn btn-ghost" href="#status">Status</a>
-              <a class="btn btn-ghost" href="{{ROOT}}#registration">Software registration</a>
+              <a class="btn btn-ghost" href="#download">See the download</a>
             </div>
-            <p class="fineprint">No account, no telemetry. The files stay on your computer.</p>
             <div class="chips" aria-label="At a glance">
               <span class="chip"><strong>20+</strong> kinds of source</span>
               <span class="chip"><strong>100%</strong> of answers cite their passage</span>
@@ -74,10 +60,7 @@
             <article class="app-card featured">
               <span class="status live">Installers next · v{{NOTEBOOK_VERSION}}</span>
               <h3>SciVelyx Notebook</h3>
-              <p>Development of version {{NOTEBOOK_VERSION}} is finished. Installers for Windows, macOS and Linux are next; the software registration is in progress.</p>
-              <div class="actions">
-                <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
-              </div>
+              <p>Version {{NOTEBOOK_VERSION}} is finished. Installers for Windows, macOS and Linux are next; pictures of the program and the user manual come with them.</p>
             </article>
           </div>
         </div>
@@ -126,7 +109,6 @@
           </div>
         </div>
       </section>
-
       <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
         <div class="container">
           <div class="section-head">
@@ -137,14 +119,13 @@
             </p>
           </div>
           <ul class="feature-list">
-                <li><strong>Cited:</strong> every answer comes from the passages found in your sources and shows where.</li>
-                <li><strong>Checked:</strong> numbers in an answer are compared with the sources; a sentence without support is marked.</li>
-                <li><strong>Your yes first:</strong> analyses with code, web searches and connectors run only when you approve them, and the scripts are opened for you to read.</li>
-                <li><strong>MCP:</strong> other assistants can read your notebook through a read-only MCP server.</li>
+            <li><strong>Cited:</strong> every answer comes from the passages found in your sources and shows where.</li>
+            <li><strong>Checked:</strong> numbers in an answer are compared with the sources; a sentence without support is marked.</li>
+            <li><strong>Your yes first:</strong> analyses with code, web searches and connectors run only when you approve them, and the scripts are opened for you to read.</li>
+            <li><strong>MCP:</strong> other assistants can read your notebook through a read-only MCP server.</li>
           </ul>
         </div>
       </section>
-
       <section id="suite" class="section" aria-labelledby="suite-title">
         <div class="container">
           <div class="section-head">
@@ -156,37 +137,53 @@
           </div>
           <div class="actions">
             <a class="btn btn-primary" href="{{ROOT}}graphs/">SciVelyx Graphs</a>
-            <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
+            <a class="btn btn-ghost" href="{{ROOT}}math/">SciVelyx Math</a>
           </div>
         </div>
       </section>
-
-      <section id="status" class="section panel-dark download-section" aria-labelledby="status-title">
+      <section id="download" class="section panel-dark download-section" aria-labelledby="download-title">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">Status</p>
-            <h2 id="status-title">Where it stands.</h2>
+            <p class="eyebrow">Download</p>
+            <h2 id="download-title">Download SciVelyx Notebook.</h2>
             <p class="lead">
-              SciVelyx Notebook {{NOTEBOOK_VERSION}} is finished and waiting for its installers. It is not on the downloads page yet.
+              Version {{NOTEBOOK_VERSION}} is finished; its installers for Windows, macOS and Linux are being prepared and will be published here. During the testing phase they will be open to invited testers.
             </p>
           </div>
           <div class="download-grid three">
             <article class="platform-card">
-              <h3>Installers</h3>
-              <p>The installers for Windows, macOS and Linux are being prepared. This page and the downloads of the suite will say when version {{NOTEBOOK_VERSION}} can be downloaded.</p>
+              <h3>Windows</h3>
+              <p>Installer without administrator rights, or a portable zip. Windows 10 and 11, 64-bit.</p>
+              <p><span class="status live">Installers next</span></p>
+              <ul class="artifact-list">
+                <li><code>…-windows-x64-setup.exe</code></li>
+                <li><code>…-windows-x64-portable.zip</code></li>
+              </ul>
             </article>
             <article class="platform-card">
-              <h3>Software registration</h3>
-              <p>The software registration with INPI, through the University of Brasília's technology transfer centre (CDT/UnB, Nupitec), is in progress for SciVelyx Notebook.</p>
+              <h3>macOS</h3>
+              <p>Disk image: drag the app to Applications. macOS 11 or later.</p>
+              <p><span class="status live">Installers next</span></p>
+              <ul class="artifact-list">
+                <li><code>…-macos-arm64.dmg (Apple silicon)</code></li>
+                <li><code>…-macos-x86_64.dmg (Intel)</code></li>
+              </ul>
             </article>
             <article class="platform-card">
-              <h3>Licence</h3>
-              <p>Free to use, free to share unchanged. No modification and no sale; the source code is not distributed.</p>
+              <h3>Linux</h3>
+              <p>One AppImage that runs on most distributions, or a plain folder. x86_64.</p>
+              <p><span class="status live">Installers next</span></p>
+              <ul class="artifact-list">
+                <li><code>…-linux-x86_64.AppImage</code></li>
+                <li><code>…-linux-x86_64.tar.gz</code></li>
+              </ul>
             </article>
           </div>
           <ul class="download-notes">
-            <li><strong>Documentation.</strong> The user manual and the video tutorials will be published on this site with the installers.</li>
-            <li><strong>Status.</strong> No account, no telemetry. The files stay on your computer.</li>
+            <li><strong>Not code-signed yet.</strong> Windows SmartScreen may warn once (More info → Run anyway); on macOS, Control-click the app → Open the first time. </li>
+            <li><strong>Checksums.</strong> Every release publishes <code>SHA256SUMS.txt</code>.</li>
+            <li><strong>Command line included.</strong> Every package also contains <code>scivelyx-notebook</code>.</li>
+            <li><strong>Models are not inside.</strong> The language, speech and voice models are downloaded once, from the program.</li>
           </ul>
         </div>
       </section>
@@ -196,6 +193,7 @@
           <div class="section-head">
             <p class="eyebrow">FAQ</p>
             <h2 id="faq-title">Questions, answered plainly.</h2>
+           
           </div>
           <div class="faq">
             <details>
@@ -213,6 +211,7 @@
           </div>
         </div>
       </section>
+
     </main>
 
 {{> footer}}

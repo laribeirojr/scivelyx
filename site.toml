@@ -20,8 +20,8 @@ issues_url = "https://github.com/laribeirojr/scivelyx-md-releases/issues"
 youtube_url = "https://www.youtube.com/@SciVelyxSuite"
 
 # Applications whose development is finished but whose installers are not published yet: no release_url, so their
-# pages show the status instead of a download button, and they stay out of version.json. When the installers exist,
-# add release_url, releases_url and issues_url (as for graphs and md) and write the manual's order under [guides].
+# pages show "Installers next" instead of a download button, and they stay out of version.json. When the installers
+# exist, add release_url, releases_url and issues_url (as for graphs and md).
 [apps.dft]
 version = "0.23.2"
 
@@ -39,3 +39,7 @@ graphs = ["index", "install", "interface", "first-graph", "tutorials", "sheet", 
 # order of the SciVelyx MD guide pages (content/md/<name>.md)
 md = ["index", "install", "interface", "first-analysis", "formats", "materials", "pipeline", "representations",
       "biomolecules", "reaxff", "pictures-movies", "scripts", "mio", "command-line", "large-systems", "faq"]
+# SciVelyx DFT and SciVelyx Math: the pages come from docs/guide of their repositories (see README), plus install and faq
+dft = ["index", "install", "inputs", "analyses", "siesta", "vaspkit", "structure-tools", "more-analyses", "runs",
+       "scripts", "mio", "faq"]
+math = ["index", "install", "notebook", "mathematics", "functions", "graphics", "files", "xcos", "scripts", "mio", "faq"]

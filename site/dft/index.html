@@ -12,32 +12,58 @@
             "name": "SciVelyx DFT",
             "applicationCategory": "ScientificApplication",
             "operatingSystem": "Windows 10, Windows 11, macOS 11+, Linux",
-            "description": "Input and output of DFT codes: SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS, with an input editor, structure view, convergence, bands, densities of states, charge densities, phonons and transport, and every result as editable SciVelyx Graphs sheets and graphs.",
+            "description": "Inputs and outputs of DFT codes: SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS, with an input editor, runs, convergence, bands, densities of states, charge densities, phonons and transport, and every result as editable SciVelyx Graphs sheets and graphs.",
             "softwareVersion": "{{DFT_VERSION}}",
             "url": "{{SITE_URL}}dft/",
+            "screenshot": "{{SITE_URL}}assets/dft/vasp-md.webp",
             "featureList": [
-              "SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS inputs and outputs",
-              "Input editor with highlighting, completion, units, help and live validation; form and text kept in step",
-              "Templates per task and per code",
-              "Energies, forces and stress of every ionic step, with convergence graphs",
-              "Band structures along k-paths, DOS, projected DOS, COOP/COHP and fat bands",
-              "Charge densities, potentials and other grids as cuts and isosurfaces",
-              "Supercells, surfaces and defects",
-              "Phonons, optical response and transport (TranSIESTA and TBtrans)",
-              "Run the codes locally, on a cluster (SLURM, PBS, Torque) or over ssh",
-              "Python console and scripts; every result sent to SciVelyx Graphs as editable sheets and graphs"
+              "Inputs and outputs of SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS",
+              "Input editor with completion, help and live checks; form and text in step",
+              "Structure conversion, supercells, slabs, tubes and band paths",
+              "Convergence, bands, DOS, PDOS, fat bands, COOP/COHP, grids, phonons and transport",
+              "SIESTA's Util programs, VASPKIT's tasks, QE's and ABACUS's post-processing",
+              "Runs on this computer, in Slurm, PBS or Torque queues and over ssh",
+              "Python console, scripts and a command line",
+              "Mio, the AI assistant, with a local language model",
+              "Every result sent to SciVelyx Graphs as editable sheets and graphs"
             ]
           },
           {
             "@type": "FAQPage",
             "@id": "{{SITE_URL}}dft/#faq",
             "mainEntity": [
-              {"@type": "Question", "name": "Which codes does SciVelyx DFT support?",
-               "acceptedAnswer": {"@type": "Answer", "text": "SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS."}},
-              {"@type": "Question", "name": "Do I need the codes installed?",
-               "acceptedAnswer": {"@type": "Answer", "text": "To read and edit files, no. To run a calculation from the window, yes: SciVelyx DFT starts the programs you have installed, and does not include them."}},
-              {"@type": "Question", "name": "Does it work with my VASP, CASTEP or FHI-aims files?",
-               "acceptedAnswer": {"@type": "Answer", "text": "Yes. The readers are checked against the files the codes themselves write, including real runs."}}
+              {
+                "@type": "Question",
+                "name": "Which codes does SciVelyx DFT support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SIESTA, Quantum ESPRESSO (pw.x and its other programs), VASP, CASTEP, FHI-aims, CP2K and ABACUS: their inputs, outputs and post-processing files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it include the DFT codes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Reading and analysing files needs nothing else; to run a calculation from the window, install the code and choose it in Run ▸ Programs of the codes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need SciVelyx Graphs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No: every result has its table and graph in SciVelyx DFT. Install SciVelyx Graphs to edit the graphs for a paper."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which language is the interface in?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "English. The user manual and this site are in English and Portuguese."
+                }
+              }
             ]
           }
         ]
@@ -53,139 +79,295 @@
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">SciVelyx DFT · v{{DFT_VERSION}} · Windows, macOS &amp; Linux</p>
-            <h1 id="hero-title">From the input to the band structure, <span class="mark">in one window.</span></h1>
+            <h1 id="hero-title">Science in Motion. <span class="mark">Data in Focus.</span></h1>
             <p class="lead">
-              Write and check the input of your DFT code, read what it computed, and follow the calculation to the figure: convergence, bands, densities of states, charge densities, phonons and transport. Every result opens in SciVelyx Graphs as an editable sheet and graph.
+              Write and check the input of SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K or ABACUS, run it, and read what it computed: convergence, bands, densities of states, charge densities, phonons and transport. Every result opens in SciVelyx Graphs as an editable sheet and graph.
             </p>
             <div class="actions">
-              <a class="btn btn-primary" href="#features">What it does</a>
-              <a class="btn btn-ghost" href="#status">Status</a>
-              <a class="btn btn-ghost" href="{{ROOT}}#registration">Software registration</a>
+              <a class="btn btn-primary" href="docs/">User manual</a>
+              <a class="btn btn-ghost" href="#download">See the download</a>
+              <a class="btn btn-ghost" href="{{AROOT}}downloads/{{MANUAL_PDF}}">Manual (PDF)</a>
             </div>
-            <p class="fineprint">No account, no telemetry. The files stay on your computer.</p>
+            <p class="fineprint">Testing phase next: the installers are being prepared. No account, no telemetry.</p>
             <div class="chips" aria-label="At a glance">
               <span class="chip"><strong>7</strong> DFT codes</span>
-              <span class="chip"><strong>1</strong> window for input and output</span>
+              <span class="chip"><strong>1</strong> window for inputs and outputs</span>
               <span class="chip"><strong>0</strong> accounts or telemetry</span>
             </div>
           </div>
           <div class="hero-visual">
-            <article class="app-card featured">
-              <span class="status live">Installers next · v{{DFT_VERSION}}</span>
-              <h3>SciVelyx DFT</h3>
-              <p>Development of version {{DFT_VERSION}} is finished. Installers for Windows, macOS and Linux are next; the software registration is in progress.</p>
-              <div class="actions">
-                <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
-              </div>
-            </article>
+            <a class="shot hero-shot" href="{{AROOT}}assets/dft/vasp-md.webp" data-full="{{AROOT}}assets/dft/vasp-md.webp"
+               data-caption="A VASP molecular-dynamics run: every step in a table, energies, temperature and SCF convergence as graphs, the cell in the Structure dock."
+               data-gallery="hero">
+              <img src="{{AROOT}}assets/dft/vasp-md.webp" width="1600" height="952" fetchpriority="high" decoding="async"
+                   alt="SciVelyx DFT window with the steps of a VASP run, its energy and temperature graphs and the crystal structure." />
+            </a>
+            <span class="zoom-hint">Click the image to enlarge</span>
           </div>
         </div>
       </section>
 
-      <section id="features" class="section" aria-labelledby="features-title">
+      <section id="inputs" class="section" aria-labelledby="inputs-title">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">What it does</p>
-            <h2 id="features-title">Both sides of the calculation.</h2>
+            <p class="eyebrow">Inputs</p>
+            <h2 id="inputs-title">Write the input with the code's own rules.</h2>
             <p class="lead">
-              The input you are about to run and the output you got back, in the same program and with the same checks.
+              Every code has its editor: keywords highlighted, completed and explained, units, live checks that point at the line, and a form beside the text that edits the same file. Templates per task start a new input.
             </p>
           </div>
           <div class="mini-grid">
             <div class="mini-card">
               <span class="num">01</span>
-              <h3>Inputs</h3>
-              <p><strong>An editor for each code.</strong> FDF, pw.x namelists, INCAR, KPOINTS, POSCAR, CASTEP's .cell and .param, FHI-aims' control.in and geometry.in, CP2K and ABACUS inputs. Keywords are completed, explained and checked while you type; a form beside the text edits the same file.</p>
+              <h3>SIESTA, QE, VASP</h3>
+              <p>FDF with its blocks and %include; pw.x namelists and cards with PWgui's form; INCAR, KPOINTS and POSCAR.</p>
             </div>
             <div class="mini-card">
               <span class="num">02</span>
-              <h3>Outputs</h3>
-              <p><strong>Every step, read.</strong> Energies, forces, stress, positions, eigenvalues, Fermi levels, magnetic moments and charges of every ionic step, with tables and graphs. Outputs are read as the codes write them, and the tests compare them with the codes' own files.</p>
+              <h3>CASTEP, FHI-aims, CP2K, ABACUS</h3>
+              <p>.cell and .param; control.in and geometry.in; CP2K's sections checked against its own schema; INPUT, STRU and KPT.</p>
             </div>
             <div class="mini-card">
               <span class="num">03</span>
-              <h3>Electrons</h3>
-              <p><strong>Bands, DOS and charge.</strong> Band structures along high-symmetry paths, DOS and projected DOS, bond analyses, fat bands, and charge densities and potentials drawn as cuts and isosurfaces.</p>
+              <h3>Structures and k-paths</h3>
+              <p>Convert a structure from one code to another, build supercells, slabs and tubes, and pick the band path in the Brillouin zone.</p>
+            </div>
+          </div>
+          <div class="gallery-pair" style="margin-top: 30px">
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/dft/pw-input-form.webp" data-full="{{AROOT}}assets/dft/pw-input-form.webp"
+                   data-caption="The form beside the text of a pw.x input: both edit the same file." data-gallery="inputs">
+                  <img src="{{AROOT}}assets/dft/pw-input-form.webp" width="1600" height="952" loading="lazy" decoding="async"
+                       alt="A Quantum ESPRESSO input with its form and the structure in 3D." />
+                </a>
+              </div>
+              <figcaption>A pw.x input and its form. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/dft/kpath-dialog.webp" data-full="{{AROOT}}assets/dft/kpath-dialog.webp"
+                   data-caption="The band path in the Brillouin zone of an fcc cell, with the K_POINTS card it writes." data-gallery="inputs">
+                  <img src="{{AROOT}}assets/dft/kpath-dialog.webp" width="1280" height="720" loading="lazy" decoding="async"
+                       alt="The Brillouin zone of an fcc lattice with a band path and its special points." />
+                </a>
+              </div>
+              <figcaption>The band path dialog. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="analyses" class="section panel-dark ai-section" aria-labelledby="analyses-title">
+        <div class="container">
+          <div class="ai-grid landscape">
+            <div>
+              <p class="eyebrow">Analyses</p>
+              <h2 id="analyses-title">From the output to the figure of the paper.</h2>
+              <p class="lead">
+                Outputs are read step by step as the codes write them, and every result has its table and graph: convergence, bands, densities of states, charges, grids, phonons, transport.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Every ionic step.</strong> Energies, forces, stress, positions, eigenvalues, Fermi level, magnetic moments and charges.</li>
+                <li><strong>Electronic structure.</strong> Bands with the gap and band edges, DOS and PDOS, fat bands, COOP/COHP, Fermi surfaces, unfolding.</li>
+                <li><strong>Grids.</strong> Charge densities, potentials and other grids as isosurfaces, plane cuts and averages.</li>
+                <li><strong>The codes' own tools.</strong> SIESTA's Util programs, VASPKIT's tasks, Quantum ESPRESSO's and ABACUS's post-processing.</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="docs/analyses/">Read the guide</a>
+              </div>
+            </div>
+            <figure class="ai-palette">
+              <a class="shot" href="{{AROOT}}assets/dft/phonons-nacl-dispersion-dos.webp" data-full="{{AROOT}}assets/dft/phonons-nacl-dispersion-dos.webp"
+                 data-caption="Phonon dispersion and density of states of NaCl, with the structure." data-gallery="analyses">
+                <img src="{{AROOT}}assets/dft/phonons-nacl-dispersion-dos.webp" width="1600" height="952" loading="lazy" decoding="async"
+                     alt="Phonon dispersion curves along a high-symmetry path beside the phonon DOS of NaCl." />
+              </a>
+              <figcaption>Phonons of NaCl. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="results" class="section" aria-labelledby="results-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Results</p>
+            <h2 id="results-title">Bands, densities and charges, read and drawn.</h2>
+            <p class="lead">
+              Each view is a table you can sort and a graph you can send to SciVelyx Graphs (Ctrl+G) with its data.
+            </p>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span class="num">01</span>
+              <h3>Bands and DOS</h3>
+              <p>Spin-polarised and spin–orbit bands, projections on atoms and orbitals, the DOS beside the bands.</p>
             </div>
             <div class="mini-card">
-              <span class="num">04</span>
-              <h3>Structures</h3>
-              <p><strong>Build and convert.</strong> Move structures between the codes, build supercells, surfaces and defects, and look at them in 3D. Trajectories go to SciVelyx MD as files.</p>
+              <span class="num">02</span>
+              <h3>Densities</h3>
+              <p>Isosurfaces on the structure, contour maps on any lattice plane, planar and macroscopic averages.</p>
             </div>
             <div class="mini-card">
-              <span class="num">05</span>
+              <span class="num">03</span>
               <h3>Beyond the ground state</h3>
-              <p><strong>Phonons, response, transport.</strong> Phonon dispersions and densities, optical response, effective masses, Fermi surfaces, and transport with TranSIESTA and TBtrans.</p>
-            </div>
-            <div class="mini-card">
-              <span class="num">06</span>
-              <h3>Running</h3>
-              <p><strong>Where the codes run.</strong> Start a calculation on your computer, submit it to SLURM, PBS or Torque, or run it over ssh, and read the results when it ends. The codes themselves are installed by you.</p>
+              <p>Phonons, optics, effective masses, elastic constants, equations of state, NEB paths and transport.</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="mio" class="section panel-dark ai-section" aria-labelledby="mio-title">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Mio, the AI assistant</p>
-            <h2 id="mio-title">Describe the calculation. Check it. Then write the input.</h2>
-            <p class="lead">
-              Mio, the AI assistant of the suite, runs a language model on your computer. In SciVelyx DFT she answers questions about your files and proposes inputs.
-            </p>
-          </div>
-          <ul class="feature-list">
-                <li><strong>About your files:</strong> the energy of the last step, whether a run converged, the gap, the charges — answered by the program's own readers.</li>
-                <li><strong>An input from a sentence:</strong> a complete input for any of the seven codes, made with the program's templates and checked by its checker. It is written only after you say yes, next to the structure and never over a file.</li>
-                <li><strong>Scripts and the manual:</strong> tested script recipes, answers that follow the user guide.</li>
-                <li><strong>Connectors and MCP:</strong> switched off until you turn them on, with every call recorded; other assistants can use SciVelyx DFT through MCP.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="suite" class="section" aria-labelledby="suite-title">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">SciVelyx Suite</p>
-            <h2 id="suite-title">Part of one suite.</h2>
-            <p class="lead">
-              Results go to SciVelyx Graphs as editable sheets and graphs. Structures and trajectories go to SciVelyx MD as files. The applications share the format, not code, so each one installs and runs on its own.
-            </p>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="{{ROOT}}graphs/">SciVelyx Graphs</a>
-            <a class="btn btn-ghost" href="{{ROOT}}#apps">See all applications</a>
+          <div class="gallery-pair" style="margin-top: 30px">
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/dft/vasp-fat-bands.webp" data-full="{{AROOT}}assets/dft/vasp-fat-bands.webp"
+                   data-caption="Fat bands from a VASP PROCAR: the weight of a projection as the size of the points." data-gallery="results">
+                  <img src="{{AROOT}}assets/dft/vasp-fat-bands.webp" width="1600" height="952" loading="lazy" decoding="async"
+                       alt="VASP bands drawn with point sizes proportional to an orbital projection." />
+                </a>
+              </div>
+              <figcaption>Fat bands of VASP. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/dft/grid-siesta-drho.webp" data-full="{{AROOT}}assets/dft/grid-siesta-drho.webp"
+                   data-caption="A SIESTA density difference as an isosurface and as a contour map on a plane." data-gallery="results">
+                  <img src="{{AROOT}}assets/dft/grid-siesta-drho.webp" width="1600" height="952" loading="lazy" decoding="async"
+                       alt="A charge-density difference drawn as isosurfaces on a molecule and as a contour map." />
+                </a>
+              </div>
+              <figcaption>A density difference. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
           </div>
         </div>
       </section>
-
-      <section id="status" class="section panel-dark download-section" aria-labelledby="status-title">
+      <section id="runs" class="section" aria-labelledby="runs-title">
+        <div class="container">
+          <div class="feature-split reverse">
+            <div class="feature-copy">
+              <p class="eyebrow">Runs</p>
+              <h2 id="runs-title">Run here, on a cluster, or over ssh.</h2>
+              <p class="lead">
+                Start the input of the current tab with your own installation of the code, follow it while it runs, or submit it to a queue. The results open when it ends.
+              </p>
+              <ul class="feature-list">
+                <li><strong>This computer:</strong> processes and threads, progress in the Runs dock, stop and restart.</li>
+                <li><strong>Queues:</strong> the batch script for Slurm, PBS or Torque, written and submitted here or through ssh.</li>
+                <li><strong>Series of runs:</strong> a local queue, convergence studies and archives of a run with its provenance.</li>
+                <li><strong>Python:</strong> a console and scripts that read files, run codes and send results, in the window or in the terminal.</li>
+              </ul>
+              <p><a class="text-link" href="docs/runs/">Runs, step by step</a></p>
+            </div>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/dft/runs-live-pwx-relax.webp" data-full="{{AROOT}}assets/dft/runs-live-pwx-relax.webp"
+                   data-caption="A pw.x relaxation running from the window, with energy and forces as it goes." data-gallery="runs">
+                  <img src="{{AROOT}}assets/dft/runs-live-pwx-relax.webp" width="1600" height="952" loading="lazy" decoding="async"
+                       alt="The Runs dock with a running Quantum ESPRESSO relaxation and its convergence graphs." />
+                </a>
+              </div>
+              <figcaption>A run in progress. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="mio" class="section" aria-labelledby="mio-title">
+        <div class="container">
+          <div class="feature-split">
+            <div class="feature-copy">
+              <p class="eyebrow">Mio, the AI assistant</p>
+              <h2 id="mio-title">Ask in plain words. Nothing is written without your yes.</h2>
+              <p class="lead">
+                Mio answers questions about your files and prepares inputs, in English, Portuguese or Spanish. Her language model runs on your computer.
+              </p>
+              <ul class="feature-list">
+                <li><strong>About your run:</strong> <em>did it converge?</em>, <em>what is the gap?</em>, <em>the charges of the last step</em> — answered by the program's own readers.</li>
+                <li><strong>Inputs from a sentence:</strong> a complete input for any of the seven codes, checked by the program and written only after you say yes.</li>
+                <li><strong>Scripts and the manual:</strong> tested script recipes, answers that follow this manual.</li>
+                <li><strong>Connectors and MCP:</strong> off until you switch them on, every call confirmed; other assistants use SciVelyx DFT through MCP.</li>
+              </ul>
+              <p><a class="text-link" href="docs/mio/">How Mio works</a></p>
+            </div>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/dft/mio-input-proposal.webp" data-full="{{AROOT}}assets/dft/mio-input-proposal.webp"
+                   data-caption="An input proposed by Mio, checked by the program and written only after the yes." data-gallery="mio">
+                  <img src="{{AROOT}}assets/dft/mio-input-proposal.webp" width="1600" height="952" loading="lazy" decoding="async"
+                       alt="The Mio panel beside a SIESTA input that she proposed." />
+                </a>
+              </div>
+              <figcaption>The Mio panel. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="graphs" class="section" aria-labelledby="graphs-title">
+        <div class="container">
+          <div class="feature-split">
+            <div class="feature-copy">
+              <p class="eyebrow">SciVelyx Graphs</p>
+              <h2 id="graphs-title">From the output to the figure.</h2>
+              <p class="lead">
+                Ctrl+G opens any result in SciVelyx Graphs: sheets with names and units, graphs in which every element is editable, and export at the exact size of the journal. Trajectories go to SciVelyx MD (Ctrl+M).
+              </p>
+              <ul class="feature-list">
+                <li><strong>Editable:</strong> the band structure, the DOS or the convergence of a run become a SciVelyx Graphs project.</li>
+                <li><strong>Independent:</strong> the applications share the file format, not code; each installs and runs alone.</li>
+              </ul>
+              <p><a class="text-link" href="docs/scripts/">Scripts and the Python dock</a></p>
+            </div>
+            <figure>
+              <div class="shot-frame">
+                <a class="shot" href="{{AROOT}}assets/dft/python-dock-example-bands-dos.webp" data-full="{{AROOT}}assets/dft/python-dock-example-bands-dos.webp"
+                   data-caption="The Python dock: an example script reads bands and DOS and sends them to SciVelyx Graphs." data-gallery="graphs">
+                  <img src="{{AROOT}}assets/dft/python-dock-example-bands-dos.webp" width="1600" height="952" loading="lazy" decoding="async"
+                       alt="The Python dock under a band structure, with a script and its output." />
+                </a>
+              </div>
+              <figcaption>Bands and DOS by a script. <span class="zoom-hint">Click to enlarge</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="download" class="section panel-dark download-section" aria-labelledby="download-title">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">Status</p>
-            <h2 id="status-title">Where it stands.</h2>
+            <p class="eyebrow">Download</p>
+            <h2 id="download-title">Download SciVelyx DFT.</h2>
             <p class="lead">
-              SciVelyx DFT {{DFT_VERSION}} is finished and waiting for its installers. It is not on the downloads page yet.
+              Version {{DFT_VERSION}} is finished; its installers for Windows, macOS and Linux are being prepared and will be published here. During the testing phase they will be open to invited testers.
             </p>
           </div>
           <div class="download-grid three">
             <article class="platform-card">
-              <h3>Installers</h3>
-              <p>The installers for Windows, macOS and Linux are being prepared. This page and the downloads of the suite will say when version {{DFT_VERSION}} can be downloaded.</p>
+              <h3>Windows</h3>
+              <p>Installer without administrator rights, or a portable zip. Windows 10 and 11, 64-bit.</p>
+              <p><span class="status live">Installers next</span></p>
+              <ul class="artifact-list">
+                <li><code>…-windows-x64-setup.exe</code></li>
+                <li><code>…-windows-x64-portable.zip</code></li>
+              </ul>
             </article>
             <article class="platform-card">
-              <h3>Software registration</h3>
-              <p>The software registration with INPI, through the University of Brasília's technology transfer centre (CDT/UnB, Nupitec), is in progress for SciVelyx DFT.</p>
+              <h3>macOS</h3>
+              <p>Disk image: drag the app to Applications. macOS 11 or later.</p>
+              <p><span class="status live">Installers next</span></p>
+              <ul class="artifact-list">
+                <li><code>…-macos-arm64.dmg (Apple silicon)</code></li>
+                <li><code>…-macos-x86_64.dmg (Intel)</code></li>
+              </ul>
             </article>
             <article class="platform-card">
-              <h3>Licence</h3>
-              <p>Free to use, free to share unchanged. No modification and no sale; the source code is not distributed.</p>
+              <h3>Linux</h3>
+              <p>One AppImage that runs on most distributions, or a plain folder. x86_64.</p>
+              <p><span class="status live">Installers next</span></p>
+              <ul class="artifact-list">
+                <li><code>…-linux-x86_64.AppImage</code></li>
+                <li><code>…-linux-x86_64.tar.gz</code></li>
+              </ul>
             </article>
           </div>
           <ul class="download-notes">
-            <li><strong>Documentation.</strong> The user manual and the video tutorials will be published on this site with the installers.</li>
-            <li><strong>Status.</strong> No account, no telemetry. The files stay on your computer.</li>
+            <li><strong>Not code-signed yet.</strong> Windows SmartScreen may warn once (More info → Run anyway); on macOS, Control-click the app → Open the first time. <a href="docs/install/">Installation guide</a>.</li>
+            <li><strong>Checksums.</strong> Every release publishes <code>SHA256SUMS.txt</code>.</li>
+            <li><strong>Command line included.</strong> Every package also contains <code>scivelyx-dft</code>.</li>
+            <li><strong>The DFT codes are not inside.</strong> Install them as usual; <em>Run ▸ Programs of the codes</em> finds them.</li>
           </ul>
         </div>
       </section>
@@ -195,20 +377,37 @@
           <div class="section-head">
             <p class="eyebrow">FAQ</p>
             <h2 id="faq-title">Questions, answered plainly.</h2>
+            <p class="lead">More in the <a href="docs/faq/">questions of the manual</a>.</p>
           </div>
           <div class="faq">
             <details>
               <summary>Which codes does SciVelyx DFT support?</summary>
-              <p>SIESTA, Quantum ESPRESSO, VASP, CASTEP, FHI-aims, CP2K and ABACUS.</p>
+              <p>SIESTA, Quantum ESPRESSO (pw.x and its other programs), VASP, CASTEP, FHI-aims, CP2K and ABACUS: their inputs, outputs and post-processing files.</p>
             </details>
             <details>
-              <summary>Do I need the codes installed?</summary>
-              <p>To read and edit files, no. To run a calculation from the window, yes: SciVelyx DFT starts the programs you have installed, and does not include them.</p>
+              <summary>Does it include the DFT codes?</summary>
+              <p>No. Reading and analysing files needs nothing else; to run a calculation from the window, install the code and choose it in <em>Run ▸ Programs of the codes</em>.</p>
             </details>
             <details>
-              <summary>Does it work with my VASP, CASTEP or FHI-aims files?</summary>
-              <p>Yes. The readers are checked against the files the codes themselves write, including real runs.</p>
+              <summary>Do I need SciVelyx Graphs?</summary>
+              <p>No: every result has its table and graph in SciVelyx DFT. Install SciVelyx Graphs to edit the graphs for a paper.</p>
             </details>
+            <details>
+              <summary>Which language is the interface in?</summary>
+              <p>English. The user manual and this site are in English and Portuguese.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="final-title">
+        <div class="container">
+          <p class="eyebrow eyebrow-center">Try it with your own run</p>
+          <h2 id="final-title">Open your next calculation in SciVelyx DFT.</h2>
+          <p>DFT inputs, runs and results for Windows, macOS and Linux.</p>
+          <div class="actions actions-center">
+            <a class="btn btn-primary" href="docs/">User manual</a>
+            <a class="btn btn-ghost" href="{{AROOT}}downloads/{{MANUAL_PDF}}">Manual (PDF)</a>
           </div>
         </div>
       </section>

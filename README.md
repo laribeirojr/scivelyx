@@ -53,14 +53,19 @@ budget.
   `content/pt-br/<name>/`. Pages of an application get `APP_*` values (version, release, issues) for the header
   button and the side bar of its manual.
 - **Application finished, installers not published yet** (SciVelyx DFT, Math and Notebook since 2026-12-11): an
-  `[apps.<name>]` table with only `version`. Its page then shows “Installers next” and a Status button instead of a
-  download, the footer's project links fall back to the suite's, and it stays out of `version.json`. When the
-  installers exist, add `release_url`, `releases_url` and `issues_url`, turn the status section of its page into a
-  download section (see `site/md/index.html`) and write the manual's order under `[guides]`; the manual pages and
-  screenshots (taken from the real program) are still to come for these three.
+  `[apps.<name>]` table with only `version`. Its page keeps the download section of the Graphs/MD pages with
+  “Installers next” in place of the buttons, the header's Download button and the manual's “Latest release” go to that
+  section, and the application stays out of `version.json`. When the installers exist, add `release_url`,
+  `releases_url` and `issues_url` and turn the platform cards into download buttons (see `site/md/index.html`).
+- **Manuals of SciVelyx DFT and Math:** the pages come from `docs/guide/content` of their source repositories (Mio's
+  index is built from the same text). Bring them again with `python tools/import_guides.py . ../scivelyx-dft ../scivelyx-math`: it copies the pages, converts the screenshots of `docs/screenshots` to
+  WebP in `site/assets/<app>/`, puts each one at the end of the section it illustrates, leaves out development notes
+  (version numbers in parentheses, clone instructions), and splits DFT's Analyses page in four. `install.md` and
+  `faq.md` of both exist only here (`tools/extra_pages.py`); the three pages are written by `tools/make_app_pages2.py`. Then `python scripts/build_manual.py dft math`.
+- **SciVelyx Notebook:** page only; its manual and screenshots come when its source (Drive only) is here.
 - **Software registration (INPI, through Nupitec/CDT, UnB):** the `#registration` section of the home page lists the
   five applications as “Registration in progress”; change the line of an application when its registration number
-  exists. Coverage percentages are internal: do not put them on new pages.
+  exists. Coverage percentages are internal: none on the site (removed from the MD page and guide on 2026-12-11).
 - **Screenshots:** WebP in `site/assets/img/`, taken from the program in English.
 
 ## Two languages and the PDF manual

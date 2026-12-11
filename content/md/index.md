@@ -60,7 +60,4 @@ Each sheet records where it came from: the file, the frames and the parameters o
 Every analysis is compared in the tests with the program it imitates, on real files: LAMMPS's own computes (RDF,
 MSD, CNA, Voronoi, centrosymmetry, Steinhardt, displacements, Ackland–Jones, ReaxFF species), OVITO 3.17 atom by
 atom (PTM, a-CNA, strain, Wigner–Seitz, Voronoi, clusters, surface mesh), MDAnalysis and MDTraj (RMSD, RMSF,
-hydrogen bonds, DSSP, SASA, PCA, salt bridges, contact maps) and the official test files of each format. The
-coverage of OVITO 3 Basic, OVITO 3 Pro and VMD is listed item by item in the project; at version 0.21 it is 99.4 %
-of OVITO Basic, 97.6 % of OVITO Pro (every modifier, its Python environment, OSPRay and the AI agent, which is Mio;
-VisRTX works through ANARI and waits for a check on an NVIDIA RTX card) and 100 % of the VMD list.
+hydrogen bonds, DSSP, SASA, PCA, salt bridges, contact maps) and the official test files of each format.

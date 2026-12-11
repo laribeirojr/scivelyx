@@ -71,7 +71,7 @@ LANGS = {
 # applications with a page and a manual: key in site.toml → name in titles and PDF file names
 APPS = {"graphs": "Graphs", "md": "MD", "dft": "DFT", "math": "Math", "notebook": "Notebook"}
 # the applications that have a manual (guide pages under content/); the others have a page only, for now
-MANUAL_APPS = ("graphs", "md")
+MANUAL_APPS = tuple(a for a in APPS if a in CONFIG["guides"])
 
 
 def tr(lang: str, app: str = "graphs") -> dict:
@@ -112,8 +112,10 @@ def common_values(rel_root: str, url_path: str, title: str, description: str, na
     md = CONFIG["apps"]["md"]
     cur = dict(CONFIG["apps"][app])
     released = "release_url" in cur
-    for key in ("release_url", "releases_url", "issues_url"):   # not released yet: the suite's links
-        cur.setdefault(key, graphs[key])
+    if not released:            # not released yet: the download section of its page; problems to the suite's tracker
+        cur.setdefault("release_url", f"{rel_root}{app}/#download")
+        cur.setdefault("releases_url", f"{rel_root}{app}/#download")
+        cur.setdefault("issues_url", graphs["issues_url"])
     L = LANGS[lang]
     aroot = rel_root if aroot is None else aroot
     tvals = {f"T_{k}": v for k, v in tr(lang, app).items()}
@@ -121,13 +123,14 @@ def common_values(rel_root: str, url_path: str, title: str, description: str, na
     if released:
         cta_href, cta_label = cur["release_url"], f'{T["DOWNLOAD"]} <span class="version">v{cur["version"]}</span>'
     else:
-        cta_href, cta_label = "#status", f'{T["STATUS"]} <span class="version">v{cur["version"]}</span>'
+        cta_href, cta_label = f"{rel_root}{app}/#download", f'{T["DOWNLOAD"]} <span class="version">v{cur["version"]}</span>'
     return {
         **tvals, "APP_CTA_HREF": cta_href, "APP_CTA_LABEL": cta_label,
         "DFT_VERSION": CONFIG["apps"]["dft"]["version"], "MATH_VERSION": CONFIG["apps"]["math"]["version"],
         "NOTEBOOK_VERSION": CONFIG["apps"]["notebook"]["version"], "AROOT": aroot, "HTML_LANG": L["html"], "OG_LOCALE": L["locale"], "OG_LOCALE_ALT": L["alt"],
         "MANUAL_PDF": manual_pdf(lang, app), "GRAPHS_MANUAL_PDF": manual_pdf(lang, "graphs"),
-        "MD_MANUAL_PDF": manual_pdf(lang, "md"), "APP_SLUG": app, "APP_NAME": "SciVelyx " + APPS[app],
+        "MD_MANUAL_PDF": manual_pdf(lang, "md"), "DFT_MANUAL_PDF": manual_pdf(lang, "dft"),
+        "MATH_MANUAL_PDF": manual_pdf(lang, "math"), "APP_SLUG": app, "APP_NAME": "SciVelyx " + APPS[app],
         "APP_VERSION": cur["version"], "APP_RELEASE_URL": cur["release_url"],
         "APP_RELEASES_URL": cur["releases_url"], "APP_ISSUES_URL": cur["issues_url"],
         "MD_VERSION": md["version"], "MD_RELEASE_URL": md["release_url"], "MD_RELEASES_URL": md["releases_url"],
@@ -156,11 +159,18 @@ NAV_SUITE = {"en": [("Applications", "#apps"), ("Graphs", "graphs/"), ("MD", "md
              "pt-br": [("Aplicativos", "#apps"), ("Graphs", "graphs/"), ("MD", "md/"), ("DFT", "dft/"),
                        ("Math", "math/"), ("Notebook", "notebook/"), ("Registro", "#registration"),
                        ("Perguntas", "#faq")]}
-NAV_DFT = {"en": [("Features", "#features"), ("Mio", "#mio"), ("Suite", "#suite"), ("Status", "#status"),
-                  ("FAQ", "#faq")],
-           "pt-br": [("Recursos", "#features"), ("Mio", "#mio"), ("Suíte", "#suite"), ("Situação", "#status"),
-                     ("Perguntas", "#faq")]}
-NAV_MATH, NAV_NOTEBOOK = NAV_DFT, NAV_DFT
+NAV_DFT = {"en": [("Inputs", "#inputs"), ("Analyses", "#analyses"), ("Runs", "#runs"), ("Mio", "#mio"),
+                  ("Download", "#download"), ("Manual", "docs/")],
+           "pt-br": [("Entradas", "#inputs"), ("Análises", "#analyses"), ("Execução", "#runs"), ("Mio", "#mio"),
+                     ("Baixar", "#download"), ("Manual", "docs/")]}
+NAV_MATH = {"en": [("Notebook", "#notebook"), ("Mathematics", "#mathematics"), ("Graphics", "#graphics"),
+                   ("Xcos", "#xcos"), ("Mio", "#mio"), ("Download", "#download"), ("Manual", "docs/")],
+            "pt-br": [("Caderno", "#notebook"), ("Matemática", "#mathematics"), ("Gráficos", "#graphics"),
+                      ("Xcos", "#xcos"), ("Mio", "#mio"), ("Baixar", "#download"), ("Manual", "docs/")]}
+NAV_NOTEBOOK = {"en": [("Sources", "#features"), ("Mio", "#mio"), ("Suite", "#suite"), ("Download", "#download"),
+                       ("FAQ", "#faq")],
+                "pt-br": [("Fontes", "#features"), ("Mio", "#mio"), ("Suíte", "#suite"), ("Baixar", "#download"),
+                          ("Perguntas", "#faq")]}
 NAV_MD = {"en": [("Formats", "#formats"), ("Materials", "#materials"), ("Biomolecules", "#biomolecules"),
                  ("Pipeline", "#pipeline"), ("Scripts", "#scripts"), ("Download", "#download"), ("Manual", "docs/")],
           "pt-br": [("Formatos", "#formats"), ("Materiais", "#materials"), ("Biomoléculas", "#biomolecules"),
@@ -173,7 +183,7 @@ NAV_GRAPHS = {"en": [("Editing", "#editing"), ("Analysis", "#analysis"), ("Migra
                         ("Manual", "docs/")]}
 
 
-NAV_APP = {"graphs": NAV_GRAPHS, "md": NAV_MD}
+NAV_APP = {"graphs": NAV_GRAPHS, "md": NAV_MD, "dft": NAV_DFT, "math": NAV_MATH}
 
 
 # ------------------------------------------------------------------ guides (Markdown)
@@ -229,6 +239,7 @@ def render_guide(g: dict, items: list, k: int, lang: str = "en", app: str = "gra
                            extension_configs={"toc": {"permalink": False}})
     body = md.convert(g["text"].replace("{{AROOT}}", aroot).replace("{{ROOT}}", rel)
                       .replace("{{MANUAL_PDF}}", manual_pdf(lang, app)))
+    body = re.sub(r"\{\{([A-Z]+)_VERSION\}\}", lambda m: CONFIG["apps"][m.group(1).lower()]["version"], body)
     body = figures(body, aroot)
     first = re.search(r"\n\n([^#\n].+?)\n", g["text"])
     desc = re.sub(r"[*`\[\]]|\(.*?\)", "", first.group(1))[:180] if first else g["title"]
