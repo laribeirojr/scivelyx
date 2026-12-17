@@ -45,6 +45,24 @@ PAGE_BUDGET = 400_000            # bytes of HTML + CSS + JS + images referenced 
 failures: list[str] = []
 
 
+def confidentiality(pages: dict[str, str]) -> str:
+    """No line of scripts/banned.txt (outside git; one regular expression per line) in any published page.
+
+    Mirrors the Evidentia site's confidentiality list. Returns what was skipped ("" when the check ran)."""
+    f = Path(__file__).resolve().parent / "banned.txt"
+    pats = [l for l in (f.read_text(encoding="utf-8").splitlines() if f.is_file() else [])
+            if l.strip() and not l.startswith("#")]
+    if not pats:
+        print("  SKIP  confidentiality list: scripts/banned.txt absent or empty")
+        return "confidentiality list"
+    for pat in pats:
+        rx = re.compile(pat)
+        hits = [dst for dst, text in pages.items() if rx.search(text)]
+        check(not hits, f"confidential pattern {pat!r} absent" + (f" (found in {', '.join(hits[:3])})" if hits else ""))
+    print(f"  PASS  confidentiality list: {len(pats)} pattern(s), {len(pages)} page(s)")
+    return ""
+
+
 def check(ok: bool, msg: str) -> bool:
     print(("  PASS  " if ok else "  FAIL  ") + msg)
     if not ok:
@@ -472,10 +490,11 @@ def build() -> int:
         + "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
     print(f"Built {len(pages)} pages into {OUT.relative_to(ROOT)}/ for {SITE_URL}")
     validate({k: v for k, v in pages.items() if k != "404.html"})
+    skipped = confidentiality(pages)
     if failures:
         print(f"\n{len(failures)} check(s) failed")
         return 1
-    print("\nall checks passed")
+    print("\nall checks passed" + (f" (skipped: {skipped})" if skipped else ""))
     return 0
 
 

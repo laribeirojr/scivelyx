@@ -1,0 +1,103 @@
+{
+  "schema": "scivelyx-site-state/1",
+  "project": "SciVelyx Suite website",
+  "updated": "2026-12-17",
+  "stage": "1 — governance and memory (stage 2 next)",
+  "visibility": "public",
+  "links": {
+    "site": "https://laribeirojr.github.io/scivelyx/",
+    "repository": "https://github.com/laribeirojr/scivelyx",
+    "pattern_site": "https://laribeirojr.github.io/evidentia-site/",
+    "pattern_repository": "https://github.com/laribeirojr/evidentia-site",
+    "youtube": "https://www.youtube.com/@SciVelyxSuite",
+    "project": "claude.ai Project 'SciVelyx' (claude/WEBSITE.md, claude/SUITE.md)",
+    "drive": "",
+    "drive_note": "empty on purpose in this public repository; the private copy of this file in the Drive mirror (CLAUDE-APPLICATIONS/scivelyx-suite/00-governanca/state.json) holds the Drive links"
+  },
+  "branches": {
+    "main": {
+      "commit": "ac6e9ea",
+      "role": "published site"
+    },
+    "scivelyx": {
+      "commit": "2160a6d",
+      "role": "old SciVelyx Studio line (2026-11-10), kept"
+    }
+  },
+  "applications": {
+    "graphs": "1.0.0rc8",
+    "md": "0.21.0",
+    "dft": "0.23.2",
+    "math": "0.15.0",
+    "notebook": "0.10.0"
+  },
+  "suite_repositories": {
+    "scivelyx": "public",
+    "scivelyx-graphs": "private",
+    "scivelyx-graphs-releases": "private",
+    "scivelyx-md": "private",
+    "scivelyx-md-releases": "private",
+    "scivelyx-dft": "private",
+    "scivelyx-dft-releases": "private",
+    "scivelyx-math": "private",
+    "scivelyx-math-releases": "private",
+    "scivelyx-tex": "private",
+    "_note": "SciVelyx Notebook and SciVelyx iPlot have no repository (Drive only, owner's decision)"
+  },
+  "architecture": {
+    "layout": "site/ (templates, partials, assets, downloads/*.pdf), content/ (manual sources, Markdown), scripts/ (build_site.py, build_manual.py, check_routes.py, pack_publish.py), tools/, site.toml",
+    "build": "python scripts/build_site.py  ->  _site/  (checks: links, images, JSON-LD, third parties, size, twins, placeholders, confidentiality list)",
+    "pdf": "python scripts/build_manual.py <app> [en|pt-br]  (pandoc + XeLaTeX); PDFs committed",
+    "routes_check": "python scripts/check_routes.py [--base URL]",
+    "publish": ".github/workflows/pages.yml on push to main -> GitHub Pages",
+    "languages": "English at the root, Portuguese under pt-br/"
+  },
+  "security": [
+    "public repository: no application source, installers, NUPITEC/INPI documents, e-mail addresses, tokens, Drive identifiers or coverage percentages",
+    "scripts/banned.txt is outside git; the build fails on a match, says SKIP without it",
+    "the Drive mirror holds only the site source and this memory; NUPITEC/ and the applications' sources are never copied to a public place",
+    "push only to https://github.com/laribeirojr/scivelyx; never rewrite history or delete a branch",
+    "routes opened by the applications never move: /<app>/, /<app>/docs/..., /downloads/*.pdf (+ /pt-br/)"
+  ],
+  "checks": {
+    "date": "2026-12-17",
+    "build": "python scripts/build_site.py: all checks passed, 155 pages, confidentiality list 9 patterns",
+    "routes_local": "python scripts/check_routes.py: 164 of 164 routes answered 200 (local server)",
+    "pack_publish": "python scripts/pack_publish.py: 372 tracked files, no private file, no confidential pattern",
+    "routes_published": "not checkable from the development environment (laribeirojr.github.io refused by its network); checked through the web-fetch tool after each deploy, see history",
+    "rclone": "not installed in the development environment: the Drive mirror is written with the Drive connector"
+  },
+  "history": [
+    {
+      "date": "2026-11-09",
+      "what": "site created (SciVelyx Graphs), MDraft-based design",
+      "commit": ""
+    },
+    {
+      "date": "2026-11-16",
+      "what": "SciVelyx MD page and manual; multi-application build",
+      "commit": "fbd5915"
+    },
+    {
+      "date": "2026-11-17",
+      "what": "Mio chapters (Graphs 1.0.0rc8, MD 0.21.0)",
+      "commit": "4f3b726"
+    },
+    {
+      "date": "2026-12-11",
+      "what": "DFT, Math and Notebook pages and manuals; registration section",
+      "commit": "ac6e9ea"
+    },
+    {
+      "date": "2026-12-17",
+      "what": "stage 1: CLAUDE.md, README-MEMORY.md, state.json, RESUME_CLAUDE_CODE.md, confidentiality list check, check_routes.py, pack_publish.py",
+      "commit": "(this commit)"
+    }
+  ],
+  "pending": [
+    "stage 2: keep main in site-antigo-2026-12-17, restructure the site after the Evidentia pattern (src/, brand/, guides page, dark theme, system font), validate routes and PDFs, update this memory",
+    "videos of SciVelyx MD (six, Drive v0.17.0) are not on YouTube yet: the owner uploads them, then they go on the guides page",
+    "installers of DFT, Math and Notebook not published: their pages show 'Installers next'",
+    "registration numbers (INPI) not issued: the home page says 'Registration in progress' for the five applications"
+  ]
+}

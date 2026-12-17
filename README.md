@@ -7,6 +7,9 @@ downloads that point to each application's releases repository, the FAQ and the 
 Published with GitHub Pages at **https://laribeirojr.github.io/scivelyx/** (see “Publishing” below). The page is static: plain HTML, one stylesheet, a small script for the theme switch and the
 image viewer, no framework and no third-party request.
 
+
+**Memory and resuming:** `CLAUDE.md`, `README-MEMORY.md`, `state.json` and `RESUME_CLAUDE_CODE.md` (since 2026-12-17).
+
 ## Layout
 
 ```

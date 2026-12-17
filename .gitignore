@@ -1,2 +1,5 @@
 _site/
 __pycache__/
+_publish/
+# the confidentiality list stays outside git (a copy lives in the Drive mirror's governance folder)
+scripts/banned.txt
