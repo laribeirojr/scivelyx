@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Assemble the SciVelyx Suite website into ``_site/`` and check it.
 
-The pages are static HTML in ``site/`` with a few shared fragments in ``site/_partials/``; the user guides are
-Markdown in ``content/`` and become pages with the same header, navigation and footer.  The build fails on a
+The pages are static HTML in ``src/`` with a few shared fragments in ``src/_partials/``; the user guides are
+Markdown in ``guias/`` (sources, not published) and become pages with the same header, navigation and footer.  The build fails on a
 broken local link, a missing image, an image whose width/height attributes do not match the file, invalid
 JSON-LD, a third-party resource, or a page above the size budget.
 
@@ -24,6 +24,7 @@ import re
 import shutil
 import sys
 import tomllib
+import zlib
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -31,8 +32,8 @@ import markdown
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
-CONTENT = ROOT / "content"
+SITE = ROOT / "src"
+CONTENT = ROOT / "guias"
 OUT = ROOT / "_site"
 CONFIG = tomllib.loads((ROOT / "site.toml").read_text(encoding="utf-8"))
 
@@ -171,12 +172,12 @@ def nav_links(items) -> str:
     return "\n".join(f'          <a href="{href}">{html.escape(label)}</a>' for label, href in items)
 
 
-NAV_SUITE = {"en": [("Applications", "#apps"), ("Graphs", "graphs/"), ("MD", "md/"), ("DFT", "dft/"),
-                     ("Math", "math/"), ("Notebook", "notebook/"), ("Registration", "#registration"),
-                     ("FAQ", "#faq")],
-             "pt-br": [("Aplicativos", "#apps"), ("Graphs", "graphs/"), ("MD", "md/"), ("DFT", "dft/"),
-                       ("Math", "math/"), ("Notebook", "notebook/"), ("Registro", "#registration"),
-                       ("Perguntas", "#faq")]}
+# the Evidentia header: a short row of links (registration and the applications list stay on the page and in the footer)
+NAV_SUITE = {"en": [("Graphs", "graphs/"), ("MD", "md/"), ("DFT", "dft/"), ("Math", "math/"),
+                    ("Notebook", "notebook/"), ("Guides", "guides/"), ("FAQ", "#faq")],
+             "pt-br": [("Graphs", "graphs/"), ("MD", "md/"), ("DFT", "dft/"), ("Math", "math/"),
+                       ("Notebook", "notebook/"), ("Guias", "guides/"), ("Perguntas", "#faq")]}
+NAV_GUIDES = {lang: [(label, "../" + href) for label, href in items] for lang, items in NAV_SUITE.items()}
 NAV_DFT = {"en": [("Inputs", "#inputs"), ("Analyses", "#analyses"), ("Runs", "#runs"), ("Mio", "#mio"),
                   ("Download", "#download"), ("Manual", "docs/")],
            "pt-br": [("Entradas", "#inputs"), ("Análises", "#analyses"), ("Execução", "#runs"), ("Mio", "#mio"),
@@ -217,6 +218,73 @@ def guides(lang: str = "en", app: str = "graphs") -> list[dict]:
         m = re.match(r"^# (.+)$", text, re.M)
         out.append({"slug": slug, "title": m.group(1).strip() if m else slug, "text": text})
     return out
+
+
+# ----------------------------------------------------------------------------------------------- guides page
+# The Evidentia pattern's "guias" page: one card per PDF manual, pages and size read from the file at build time.
+GUIDE_LEADS = {
+    "graphs": {"en": "Publication figures, sheets, fitting and analysis, migration from Origin, SciDAVis and QtiPlot.",
+               "pt-br": "Figuras de publicação, planilhas, ajustes e análises, migração do Origin, SciDAVis e QtiPlot."},
+    "md": {"en": "Trajectories of materials and biomolecules, the modifier pipeline, representations, ReaxFF, movies.",
+           "pt-br": "Trajetórias de materiais e biomoléculas, o pipeline de modificadores, representações, ReaxFF, filmes."},
+    "dft": {"en": "Inputs and outputs of seven DFT codes, analyses, the codes' own tools, runs and Mio.",
+            "pt-br": "Inputs e outputs de sete códigos DFT, análises, as ferramentas dos códigos, execução e a Mio."},
+    "math": {"en": "Notebooks, symbolic and numerical mathematics, the three programs' functions, graphics, Xcos.",
+             "pt-br": "Cadernos, matemática simbólica e numérica, as funções dos três programas, gráficos, Xcos."},
+    "notebook": {"en": "Sources, cited search, Mio, the Studio, audio and video, the library and the local models.",
+                 "pt-br": "Fontes, busca citada, a Mio, o Studio, áudio e vídeo, a biblioteca e os modelos locais."},
+}
+GUIDE_T = {"en": {"pdf": "Download the guide (PDF)", "web": "Read online", "pages": "pages", "chapters": "Chapters:"},
+           "pt-br": {"pdf": "Baixar o guia (PDF)", "web": "Ler na web", "pages": "páginas", "chapters": "Capítulos:"}}
+ICON_DOWNLOAD = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+                 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/>'
+                 '<path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>')
+
+
+def _inflate(raw: bytes) -> bytes:
+    try:
+        return zlib.decompressobj().decompress(raw)
+    except zlib.error:
+        return b""
+
+
+def pdf_pages(path: Path) -> int:
+    """Pages of a PDF without a new dependency (from the Evidentia site's build): counts the /Type /Page objects,
+    also inside compressed object streams. 0 = not found: the card then leaves the count out."""
+    data = path.read_bytes()
+    chunks = [data] + [_inflate(m.group(1))
+                       for m in re.finditer(rb"/Type\s*/ObjStm\b.*?stream\r?\n(.*?)endstream", data, re.S)]
+    return sum(len(re.findall(rb"/Type\s*/Page(?![A-Za-z])", c)) for c in chunks)
+
+
+def guide_cards(lang: str) -> str:
+    T = GUIDE_T[lang]
+    cards = []
+    for app in MANUAL_APPS:
+        pdf = SITE / "downloads" / manual_pdf(lang, app)
+        if not check(pdf.is_file(), f"{lang}: {pdf.name} exists for the guides page"):
+            continue
+        n = pdf_pages(pdf)
+        size = pdf.stat().st_size / 1e6
+        size_s = f"{size:.1f}" if lang == "en" else f"{size:.1f}".replace(".", ",")
+        meta = f"PDF · {n} {T['pages']} · {size_s} MB" if n else f"PDF · {size_s} MB"
+        items = guides(lang, app)
+        chapters = "".join(f"<li>{html.escape(g['title'])}</li>" for g in items[1:7])
+        more = "<li>…</li>" if len(items) > 7 else ""
+        ver = CONFIG["apps"][app]["version"]
+        cards.append(f"""            <article class="guide-card">
+              <span class="guide-icon">{ICON_DOWNLOAD}</span>
+              <h3>SciVelyx {APPS[app]}</h3>
+              <p class="meta">v{ver} · {meta}</p>
+              <p>{html.escape(GUIDE_LEADS[app][lang])}</p>
+              <p class="meta">{T['chapters']}</p>
+              <ul>{chapters}{more}</ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="{{{{AROOT}}}}downloads/{pdf.name}">{T['pdf']}</a>
+                <a class="btn btn-ghost" href="{{{{ROOT}}}}{app}/docs/">{T['web']}</a>
+              </div>
+            </article>""")
+    return "\n".join(cards)
 
 
 def doc_nav(items, current: str, rel_root: str, app: str = "graphs") -> str:
@@ -447,6 +515,13 @@ def build() -> int:
                       "Adicione artigos, documentos, dados, áudio e vídeo a um caderno, pergunte à Mio e receba "
                       "respostas que citam a passagem, gere resumos, guias de estudo e resumos em áudio, tudo no seu "
                       "computador.")}, NAV_NOTEBOOK),
+        ("guides/index.html", "guides/index.html", "../", "guides/", {
+            "en": ("Guides — user manuals of the SciVelyx Suite (PDF and web)",
+                   "The user manuals of SciVelyx Graphs, MD, DFT, Math and Notebook, in PDF and on the web, in "
+                   "English and Portuguese, and the video tutorials."),
+            "pt-br": ("Guias — manuais do usuário da SciVelyx Suite (PDF e web)",
+                      "Os manuais do usuário do SciVelyx Graphs, MD, DFT, Math e Notebook, em PDF e na web, em inglês "
+                      "e português, e os vídeos tutoriais.")}, NAV_GUIDES),
         ("404.html", "404.html", "{{ABS}}", "404.html", {
             "en": ("Page not found — SciVelyx Suite", "This page does not exist.")}, NAV_SUITE),
     ]
@@ -458,6 +533,8 @@ def build() -> int:
             if not check(path.exists(), f"{lang}: page {src} exists"):
                 path = SITE / src
             text = path.read_text(encoding="utf-8")
+            if "{{GUIDE_CARDS}}" in text:
+                text = text.replace("{{GUIDE_CARDS}}", guide_cards(lang))
             r, aroot = rel, rel + ("../" if lang != "en" else "")
             links = nav[lang]
             if dst == "404.html":                   # served from any depth: absolute paths under the base

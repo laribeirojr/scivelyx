@@ -354,6 +354,6 @@ Não. O modelo de linguagem da Mio roda no seu computador; os conectores ficam d
 """
 
 for (app, lang, slug), text in PAGES.items():
-    out = SITE / "content" / (app if lang == "en" else f"pt-br/{app}") / f"{slug}.md"
+    out = SITE / "guias" / (app if lang == "en" else f"pt-br/{app}") / f"{slug}.md"
     out.write_text(text.lstrip("\n"), encoding="utf-8")
     print("wrote", out.relative_to(SITE))

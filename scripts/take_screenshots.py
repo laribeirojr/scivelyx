@@ -17,7 +17,7 @@ from scivelyx.core.data import from_frame
 from scivelyx.core.spec import SeriesSpec
 from scivelyx.examples import gallery
 SOURCE = Path(sys.argv[1] if len(sys.argv) > 1 else "../scivelyx-graphs").resolve()
-OUT = Path(__file__).resolve().parent.parent / "site" / "assets" / "img"; OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path(__file__).resolve().parent.parent / "src" / "assets" / "img"; OUT.mkdir(parents=True, exist_ok=True)
 TMP = Path(tempfile.mkdtemp())
 def save(widget, name, q=86):
     p = TMP / f"{name}.png"; widget.grab().save(str(p))

@@ -5,9 +5,8 @@
   const root = document.documentElement;
   const storageKey = "scivelyx-theme";
   const toggle = document.querySelector("[data-theme-toggle]");
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-
-  const currentTheme = () => root.dataset.theme || (media.matches ? "dark" : "light");
+  // dark by default whatever the system theme (Evidentia pattern): only this button stores the light theme
+  const currentTheme = () => root.dataset.theme || "dark";
 
   function updateToggle() {
     if (!toggle) return;
@@ -30,7 +29,6 @@
       }
       updateToggle();
     });
-    media.addEventListener?.("change", updateToggle);
   }
 
   const dialog = document.getElementById("lightbox");

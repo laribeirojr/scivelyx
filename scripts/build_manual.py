@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the PDF user manuals of the SciVelyx applications from the same Markdown pages as the website.
 
-    python scripts/build_manual.py              # every application and language → site/downloads/SciVelyx-<App>-Manual-<lang>.pdf
+    python scripts/build_manual.py              # every application and language → src/downloads/SciVelyx-<App>-Manual-<lang>.pdf
     python scripts/build_manual.py pt-br        # one language
     python scripts/build_manual.py md           # one application (md or graphs), both languages
 
@@ -21,8 +21,8 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
-CONTENT = ROOT / "content"
+SITE = ROOT / "src"
+CONTENT = ROOT / "guias"
 CONFIG = tomllib.loads((ROOT / "site.toml").read_text(encoding="utf-8"))
 OUT = SITE / "downloads"
 

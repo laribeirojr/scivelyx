@@ -5,8 +5,7 @@
     <meta name="author" content="SciVelyx Suite" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#06111f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#020612" />
     <link rel="canonical" href="{{CANONICAL}}" />
     <link rel="alternate" hreflang="en" href="{{ABS_EN}}" />
     <link rel="alternate" hreflang="pt-BR" href="{{ABS_PT}}" />
@@ -30,13 +29,12 @@
 
     <link rel="icon" href="{{AROOT}}assets/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="{{AROOT}}assets/apple-touch-icon.png" />
-    <link rel="preload" href="{{AROOT}}assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{{AROOT}}styles.css" />
     <script>
       try {
         const theme = localStorage.getItem("scivelyx-theme");
         if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
       } catch {
-        // Storage can be unavailable in a private window; follow the OS theme.
+        // Storage can be unavailable in a private window; the dark theme stays (Evidentia pattern).
       }
     </script>

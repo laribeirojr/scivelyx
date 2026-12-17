@@ -3,8 +3,8 @@
 
     python import_guides.py SITE_REPO DFT_REPO MATH_REPO
 
-- screenshots of the real program (docs/screenshots/*.png) → site/assets/<app>/*.webp (at most 1600 px wide);
-- docs/guide/content/{<app>,pt-br/<app>}/*.md → content/{<app>,pt-br/<app>}/*.md, with:
+- screenshots of the real program (docs/screenshots/*.png) → src/assets/<app>/*.webp (at most 1600 px wide);
+- docs/guide/content/{<app>,pt-br/<app>}/*.md → guias/{<app>,pt-br/<app>}/*.md, with:
   the website's own Installation and Questions pages, the screenshots at the end of the sections they illustrate,
   development notes left out (version numbers in parentheses, clone instructions, repository paths),
   and SciVelyx DFT's long Analyses page split in four pages.
@@ -47,7 +47,7 @@ def short(name: str) -> str:
 
 def convert():
     for app, names in SHOTS.items():
-        out = SITE_REPO / "site" / "assets" / app
+        out = SITE_REPO / "src" / "assets" / app
         out.mkdir(parents=True, exist_ok=True)
         for n in names:
             im = Image.open(REPO[app] / "docs" / "screenshots" / f"{n}.png").convert("RGB")
@@ -292,7 +292,7 @@ def import_app(app):
     src = REPO[app] / "docs" / "guide" / "content"
     for lang in ("en", "pt-br"):
         base = src / app if lang == "en" else src / "pt-br" / app
-        out = SITE_REPO / "content" / (app if lang == "en" else f"pt-br/{app}")
+        out = SITE_REPO / "guias" / (app if lang == "en" else f"pt-br/{app}")
         out.mkdir(parents=True, exist_ok=True)
         pages = {f.stem: f.read_text(encoding="utf-8") for f in base.glob("*.md")}
         if app == "dft":

@@ -17,7 +17,7 @@ SHOTS = {"v0.10.0_installed_linux": "window", "v0.1.0_welcome": "welcome", "v0.3
          "v0.1.0_window_light": "search", "v0.5.0_meaning_light": "meaning", "v0.4.1_mio_light": "mio",
          "v0.6.0_studio_light": "studio", "v0.7.0_audio_light": "audio", "v0.8.0_audio_overview_light":
          "audio-overview", "v0.9.0_analysis_light": "analysis", "v0.9.0_library_light": "library"}
-out = SITE / "site" / "assets" / "notebook"
+out = SITE / "src" / "assets" / "notebook"
 out.mkdir(parents=True, exist_ok=True)
 for src, dst in SHOTS.items():
     Image.open(SRC / "docs" / "screenshots" / f"{src}.png").convert("RGB").save(out / f"{dst}.webp", quality=82,
@@ -740,7 +740,7 @@ Inglês. A Mio responde em inglês, português ou espanhol; o manual e este site
 """
 
 for (lang, slug), text in P.items():
-    d = SITE / "content" / ("notebook" if lang == "en" else "pt-br/notebook")
+    d = SITE / "guias" / ("notebook" if lang == "en" else "pt-br/notebook")
     d.mkdir(parents=True, exist_ok=True)
     (d / f"{slug}.md").write_text(text.lstrip("\n"), encoding="utf-8")
 print(len(P), "pages")

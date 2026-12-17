@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Pages of SciVelyx DFT and SciVelyx Math in the model of site/md/index.html (English and Portuguese).
+"""Pages of SciVelyx DFT and SciVelyx Math in the model of src/md/index.html (English and Portuguese).
 
     python make_app_pages2.py SITE_REPO
 
-Uses the screenshots in site/assets/<app>/ (written by import_guides.py) with their true sizes.
+Uses the screenshots in src/assets/<app>/ (written by import_guides.py) with their true sizes.
 """
 import html
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image
 
-SITE = Path(sys.argv[1]) / "site"
+SITE = Path(sys.argv[1]) / "src"
 
 
 def size(app, name):

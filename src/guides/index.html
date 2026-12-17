@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "CollectionPage", "@id": "{{SITE_URL}}guides/#page",
+       "name": "Guides of the SciVelyx Suite", "url": "{{SITE_URL}}guides/", "inLanguage": "en"}
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">SciVelyx Suite · guides and tutorials</p>
+            <h1 id="hero-title">User guides <span class="mark">and videos.</span></h1>
+            <p class="lead">
+              The user manual of every application of the suite, as a PDF to download and print and as pages to read on this site, in English and in Portuguese.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="manuals" class="section" aria-labelledby="manuals-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Guides in PDF</p>
+            <h2 id="manuals-title">Five applications, <span class="mark">five manuals.</span></h2>
+            <p class="lead">
+              Each manual goes from the installation to the last tool, with pictures of the real program. The PDF and the web pages have the same text.
+            </p>
+          </div>
+          <div class="guide-grid">
+{{GUIDE_CARDS}}
+          </div>
+          <p class="notice">The pictures in the manuals come from the real programs; sample data in them is marked ILLUSTRATIVE.</p>
+        </div>
+      </section>
+
+      <section id="videos" class="section panel-dark" aria-labelledby="videos-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Videos</p>
+            <h2 id="videos-title">The applications <span class="mark">in use.</span></h2>
+            <p class="lead">
+              Video tutorials, with captions, are published on the SciVelyx Suite channel on YouTube.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.youtube.com/@SciVelyxSuite">The YouTube channel</a>
+            <a class="btn btn-ghost" href="{{ROOT}}#apps">All applications</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

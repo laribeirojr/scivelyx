@@ -1,4 +1,4 @@
-"""Draw the Open Graph image (site/assets/og.png, 1200×630) from the site's fonts, icon and main screenshot.
+"""Draw the Open Graph image (src/assets/og.png, 1200×630) from the site's fonts, icon and main screenshot.
 
     python scripts/make_og.py
 
@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-A = ROOT / "site" / "assets"
+A = ROOT / "src" / "assets"
 
 
 def data(path: Path, mime: str) -> str:
@@ -17,7 +17,7 @@ def data(path: Path, mime: str) -> str:
 
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face {{ font-family: "EB Garamond"; src: url({data(A / "fonts" / "eb-garamond.woff2", "font/woff2")}) format("woff2"); }}
+@font-face {{ font-family: "EB Garamond"; src: url({data(ROOT / "brand" / "fonts" / "eb-garamond.woff2", "font/woff2")}) format("woff2"); }}
 html, body {{ margin: 0; width: 1200px; height: 630px; background: #06111f; overflow: hidden; }}
 .logo {{ position: absolute; left: 72px; top: 82px; width: 146px; height: 146px; border-radius: 30px; }}
 h1 {{ position: absolute; left: 70px; top: 262px; margin: 0; font: 400 76px/1 "EB Garamond", serif; color: #eaf4ff;
