@@ -1,8 +1,8 @@
 {
   "schema": "scivelyx-site-state/1",
   "project": "SciVelyx Suite website",
-  "updated": "2026-12-17",
-  "stage": "1 — governance and memory (stage 2 next)",
+  "updated": "2026-12-22",
+  "stage": "2 — done: site in the Evidentia pattern, published and checked",
   "visibility": "public",
   "links": {
     "site": "https://laribeirojr.github.io/scivelyx/",
@@ -16,12 +16,16 @@
   },
   "branches": {
     "main": {
-      "commit": "ac6e9ea",
+      "commit": "c560e1b",
       "role": "published site"
     },
     "scivelyx": {
       "commit": "2160a6d",
       "role": "old SciVelyx Studio line (2026-11-10), kept"
+    },
+    "site-antigo-2026-12-17": {
+      "commit": "5c6a33b",
+      "role": "site before the Evidentia-pattern restructuring"
     }
   },
   "applications": {
@@ -45,12 +49,14 @@
     "_note": "SciVelyx Notebook and SciVelyx iPlot have no repository (Drive only, owner's decision)"
   },
   "architecture": {
-    "layout": "site/ (templates, partials, assets, downloads/*.pdf), content/ (manual sources, Markdown), scripts/ (build_site.py, build_manual.py, check_routes.py, pack_publish.py), tools/, site.toml",
-    "build": "python scripts/build_site.py  ->  _site/  (checks: links, images, JSON-LD, third parties, size, twins, placeholders, confidentiality list)",
-    "pdf": "python scripts/build_manual.py <app> [en|pt-br]  (pandoc + XeLaTeX); PDFs committed",
+    "pattern": "laribeirojr/evidentia-site (layout, visual, guides page, confidentiality list, route checks)",
+    "layout": "src/ (published: templates, _partials, assets, downloads/*.pdf), guias/ (manual sources), brand/ (unpublished brand files), scripts/ (build_site.py, build_manual.py, check_routes.py, pack_publish.py, make_og.py, take_screenshots.py), tools/ (manual importers), site.toml",
+    "build": "python scripts/build_site.py -> _site/ (links, images, JSON-LD, third parties, size budget, EN/PT twins, placeholders, confidentiality list)",
+    "pdf": "python scripts/build_manual.py <app> [en|pt-br] (pandoc + XeLaTeX); PDFs committed in src/downloads/",
     "routes_check": "python scripts/check_routes.py [--base URL]",
     "publish": ".github/workflows/pages.yml on push to main -> GitHub Pages",
-    "languages": "English at the root, Portuguese under pt-br/"
+    "languages": "English at the root, Portuguese under pt-br/",
+    "visual": "dark by default, system font, cyan #0bbaf4 on navy, flat cards, centred hero with glow"
   },
   "security": [
     "public repository: no application source, installers, NUPITEC/INPI documents, e-mail addresses, tokens, Drive identifiers or coverage percentages",
@@ -60,11 +66,12 @@
     "routes opened by the applications never move: /<app>/, /<app>/docs/..., /downloads/*.pdf (+ /pt-br/)"
   ],
   "checks": {
-    "date": "2026-12-17",
-    "build": "python scripts/build_site.py: all checks passed, 155 pages, confidentiality list 9 patterns",
-    "routes_local": "python scripts/check_routes.py: 164 of 164 routes answered 200 (local server)",
-    "pack_publish": "python scripts/pack_publish.py: 372 tracked files, no private file, no confidential pattern",
-    "routes_published": "not checkable from the development environment (laribeirojr.github.io refused by its network); checked through the web-fetch tool after each deploy, see history",
+    "date": "2026-12-22",
+    "build": "python scripts/build_site.py: all checks passed, 157 pages, confidentiality list 9 patterns",
+    "routes_local": "python scripts/check_routes.py: 166 of 166 routes answered 200 (local server)",
+    "pack_publish": "python scripts/pack_publish.py: 381 tracked files, no private file, no confidential pattern",
+    "pages_workflow": "run 50083574212 (c560e1b): deploy failed once (no artifact found, transient), re-run succeeded",
+    "routes_published": "read through the web-fetch tool on 2026-12-22: /, /guides/, /pt-br/guides/, /md/docs/ and /downloads/SciVelyx-Notebook-Manual-pt-br.pdf load with their content (the development environment cannot reach laribeirojr.github.io directly; run check_routes.py --base on a normal computer for the status codes of every route)",
     "rclone": "not installed in the development environment: the Drive mirror is written with the Drive connector"
   },
   "history": [
@@ -91,13 +98,19 @@
     {
       "date": "2026-12-17",
       "what": "stage 1: CLAUDE.md, README-MEMORY.md, state.json, RESUME_CLAUDE_CODE.md, confidentiality list check, check_routes.py, pack_publish.py",
-      "commit": "(this commit)"
+      "commit": "5c6a33b"
+    },
+    {
+      "date": "2026-12-17",
+      "what": "stage 2: site restructured after the Evidentia pattern (src/, guias/, brand/, dark theme, system font, guides page); previous site in site-antigo-2026-12-17",
+      "commit": "c560e1b"
     }
   ],
   "pending": [
-    "stage 2: keep main in site-antigo-2026-12-17, restructure the site after the Evidentia pattern (src/, brand/, guides page, dark theme, system font), validate routes and PDFs, update this memory",
-    "videos of SciVelyx MD (six, Drive v0.17.0) are not on YouTube yet: the owner uploads them, then they go on the guides page",
+    "run python scripts/check_routes.py --base https://laribeirojr.github.io/scivelyx/ on a computer that reaches the site, to record the status code of every published route",
+    "videos: the guides page links the YouTube channel; the six SciVelyx MD videos (Drive scivelyx-md/v0.17.0) wait for the owner's upload, then each gets a card on the guides page",
     "installers of DFT, Math and Notebook not published: their pages show 'Installers next'",
-    "registration numbers (INPI) not issued: the home page says 'Registration in progress' for the five applications"
+    "registration numbers (INPI) not issued: the home page says 'Registration in progress' for the five applications",
+    "iPlot and LaTeX are not on the site (no registration package; LaTeX's source location still open)"
   ]
 }

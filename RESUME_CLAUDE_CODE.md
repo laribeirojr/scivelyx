@@ -32,7 +32,7 @@ coverage percentages; rewrite history; delete a branch; move the routes the appl
 |---|---|
 | Python 3.11+ with `markdown` and `Pillow` | `requirements.txt` |
 | PDF manuals | pandoc and XeLaTeX with TeX Gyre Pagella and DejaVu (`scripts/build_manual.py`) |
-| Screenshots of DFT and Math | their private repositories (`tools/import_guides.py`) |
+| Screenshots of DFT and Math | their private repositories (`tools/import_guides.py`, writes `src/assets/` and `guias/`) |
 | Screenshots and manual of Notebook | its source zip from the owner's Drive (`tools/notebook_guide.py`) |
 | Push rights | the owner's GitHub account `laribeirojr` |
 

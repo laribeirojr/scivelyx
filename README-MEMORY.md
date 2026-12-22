@@ -28,7 +28,7 @@ clean, see §5).
 
 | Repository | Visibility | What it holds | Last push |
 |---|---|---|---|
-| `laribeirojr/scivelyx` | public | this website | 2026-12-11 (before this memory) |
+| `laribeirojr/scivelyx` | public | this website | 2026-12-17 (stage 2, `c560e1b`) |
 | `laribeirojr/scivelyx-graphs` / `-graphs-releases` | private | SciVelyx Graphs source / installers | 2026-11-17 / 2026-11-11 |
 | `laribeirojr/scivelyx-md` / `-md-releases` | private | SciVelyx MD source / installers | 2026-11-17 / 2026-11-16 |
 | `laribeirojr/scivelyx-dft` / `-dft-releases` | private | SciVelyx DFT source / installers | 2026-12-06 / 2026-12-05 |
@@ -48,27 +48,37 @@ Where the rest lives: the suite's rules in `claude/SUITE.md` of the claude.ai Pr
 
 | Branch | Commit | What it is |
 |---|---|---|
-| `main` | see `state.json` | the published site |
+| `main` | `c560e1b` (2026-12-17) | the published site |
 | `scivelyx` | `2160a6d` (2026-11-10) | an old line of the SciVelyx Studio site (1.0.0rc6), kept, never deleted |
-| `site-antigo-2026-12-17` | `ac6e9ea` (2026-12-11) | the site before the Evidentia-pattern restructuring (created in stage 2) |
+| `site-antigo-2026-12-17` | `5c6a33b` (2026-12-17) | the site before the Evidentia-pattern restructuring (stage 1 included) |
 
 Rules: history is never rewritten; a branch is never deleted; before a restructuring, the current `main` is kept in
 a dated branch `site-antigo-AAAA-MM-DD`.
 
-## 4. Architecture
+## 4. Architecture (Evidentia pattern since 2026-12-17)
 
-See `README.md` for the layout and the everyday commands; `state.json` → `architecture` for the short form.
+See `README.md` for the full layout and the everyday commands; `state.json` → `architecture` for the short form.
 
-- **Generator:** `scripts/build_site.py` (Python; Markdown, Pillow) fills the page templates with the partials and the
-  values of `site.toml`, renders the manuals from Markdown, and checks the result: no broken local link, no missing
-  image or image without its true size, valid JSON-LD, no third-party request, every page under its size budget, every
-  English page with its Portuguese twin, no unfilled placeholder, and no line of the confidentiality list.
-- **Manuals in PDF:** `scripts/build_manual.py <app> [en|pt-br]` (pandoc + XeLaTeX, TeX Gyre Pagella, DejaVu); the PDFs
-  are committed and published as they are.
-- **Two languages:** English at the root, Portuguese under `pt-br/`.
+- **Layout** (as `laribeirojr/evidentia-site`): `src/` is published (templates, `_partials/`, `assets/`,
+  `downloads/*.pdf`), `guias/` holds the manuals' Markdown sources, `brand/` the unpublished brand files (fonts and
+  logo of the Open Graph image), `scripts/` the build and its checks, `tools/` the importers of the manuals.
+- **Generator:** `scripts/build_site.py` (Python; Markdown, Pillow) fills the templates with the partials and
+  `site.toml`, renders the manuals, writes the guides page's cards (pages and size read from each PDF), and checks:
+  no broken local link, images with their true size, valid JSON-LD, no third-party request, size budget, EN/PT
+  twins, no unfilled placeholder, no line of the confidentiality list.
+- **Visual:** the Evidentia site's — dark by default whatever the system theme, system font (no font files), cyan
+  `#0bbaf4` on navy, flat cards, centred hero with radial glow and the program below, header links on a second row
+  on small screens.
+- **Pages:** home, one page per application, `guides/` (the Evidentia "guias" page: the five PDF manuals with links
+  to the web manuals and the video channel), the web manuals under `/<app>/docs/`, `404.html`; Portuguese under
+  `pt-br/`.
+- **Manuals in PDF:** `scripts/build_manual.py <app> [en|pt-br]` (pandoc + XeLaTeX); committed in `src/downloads/`,
+  published at `/downloads/`.
 - **Routes the applications rely on** (their Help menus open them): `/<app>/`, `/<app>/docs/…`,
   `/downloads/SciVelyx-<App>-Manual-<lang>.pdf`, and the same under `/pt-br/`. Never move them.
 - **Publication:** `.github/workflows/pages.yml` → GitHub Pages (Settings → Pages → Source: GitHub Actions).
+- **Difference from Evidentia kept on purpose:** two languages (Evidentia is Portuguese only) and the web manuals
+  (Evidentia publishes PDFs only); both are needed by the applications' Help menus.
 
 ## 5. Security and confidentiality rules
 
@@ -96,12 +106,18 @@ See `README.md` for the layout and the everyday commands; `state.json` → `arch
 | 2026-12-11 | All finished applications on the site, with the software-registration section | owner (“atualize o site para todas as aplicações … e com o registro NUPITEC”) |
 | 2026-12-11 | DFT, Math and Notebook pages in the model of the Graphs and MD pages, with real screenshots and manuals (web and PDF) | owner |
 | 2026-12-17 | The Evidentia site (`laribeirojr/evidentia-site`) is the company's pattern; SciVelyx's site is restructured after it, in two stages (governance first, then the site) | owner |
+| 2026-12-17 | This public repository is both source and publication (the site has no private part); `links.drive` stays empty here and is filled in the Drive mirror's copy | Claude, within the mission |
+| 2026-12-17 | The routes the applications open, the two languages and the web manuals are kept in the restructuring | Claude, within the mission |
 
 ## 7. Change log of the site
 
 - 2026-11-09 … 11-17: SciVelyx Graphs and SciVelyx MD pages and manuals; Mio chapters.
 - 2026-12-11 `74c4b93`, `8cb1a8b`, `ac6e9ea`: DFT, Math and Notebook pages and manuals; registration section.
-- 2026-12-17: this memory (stage 1), then the Evidentia-pattern restructuring (stage 2) — see `state.json` → `history`.
+- 2026-12-17 `5c6a33b`: stage 1 — this memory, the confidentiality list check, `check_routes.py`, `pack_publish.py`;
+  Drive mirror `CLAUDE-APPLICATIONS/scivelyx-suite/`.
+- 2026-12-17 `c560e1b`: stage 2 — the site in the Evidentia pattern (layout, visual, guides page); the previous site
+  in `site-antigo-2026-12-17`. The first Pages run failed at the deploy step (GitHub found no artifact, a transient
+  error); its re-run passed. Published routes checked on 2026-12-22.
 
 ## 8. Next steps and how to validate them
 
